@@ -1,6 +1,6 @@
 # Week 1 at Blue Owl Capital Corp: a covenant tracker
 
-**Live page:** _(Vercel link goes here)_
+**Live page:** https://blue-owl-covenant-tracker.vercel.app/
 
 A hypothetical Hebbia deployment, built only from public SEC filings. I wanted to show what I'd do in the first week as an AI Strategist: pick one high-value workflow, prove the answers are right, then lay out where to expand.
 
@@ -33,10 +33,10 @@ public/index.html     the live page (deployed on Vercel)
 git clone https://github.com/akshaym-png/blue-owl-covenant-tracker
 cd blue-owl-covenant-tracker
 claude          # open Claude Code, then ask: "run the covenant-tracker skill in skill/SKILL.md"
-python eval/score.py
+python3 eval/score.py
 ```
 
-The skill has a built-in loop. The agent runs `python eval/score.py --blind`, which only says which fields failed (never the right answer), goes back to the document for those fields, and retries up to 3 times.
+The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, which only says which fields failed (never the right answer), goes back to the document for those fields, and retries up to 3 times.
 
 ## How I know it's right
 
@@ -49,7 +49,7 @@ The skill has a built-in loop. The agent runs `python eval/score.py --blind`, wh
 
 1. **Redlines.** The amendment shows deleted text next to new text (`~~$5,100,000,000~~$4,980,000,000`). A careless read takes the old number.
 2. **Two lender classes.** Maturity and pricing are defined separately for extending and non-extending lenders.
-3. **Two columns.** The 10-Q shows Sep 2026 beside Dec 2025, and grabbing the wrong one is a $380M mistake.
+3. **Two columns.** The 10-Q shows Sep 2026 beside Dec 2025, and grabbing the wrong one misstates net assets by $382M.
 4. **Moving floors.** The equity floor rises by 25% of new stock sales, so you have to check issuance first. (Q3 only had DRIP shares, which don't count, so it stays at $4.98B.)
 
 ## The 90-day plan
