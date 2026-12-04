@@ -1,0 +1,111 @@
+{
+  "run": "reference run, same session as answer key (see README)",
+  "fields": {
+    "facility_size": {
+      "value": "$4,000,000,000",
+      "source": "10q",
+      "section": "Note 6, Revolving Credit Facility",
+      "quote": "revolving credit facility commitments in the principal amount of $4.00 billion"
+    },
+    "accordion_max": {
+      "value": "$6,000,000,000",
+      "source": "revolver",
+      "section": "§2.08 (commitment increases)",
+      "quote": "if effectuated on or after the OBDE Merger Date $5,500,000,000~~$6,000,000,000"
+    },
+    "availability_end": {
+      "value": "June 25, 2030",
+      "source": "revolver",
+      "section": "Def. Extended Commitment Termination Date",
+      "quote": "“Extended Commitment Termination Date” means, with respect to each Extending Lender, ~~November 22~~June 25, ~~2028~~2030."
+    },
+    "maturity_date": {
+      "value": "June 25, 2031",
+      "source": "revolver",
+      "section": "Def. Extended Maturity Date",
+      "quote": "earliest to occur of (a) ~~November 22, 2029~~June 25, 2031"
+    },
+    "admin_agent": {
+      "value": "Truist Bank",
+      "source": "revolver",
+      "section": "Preamble",
+      "quote": "TRUIST BANK, as Administrative Agent"
+    },
+    "margin_sofr_base": {
+      "value": "1.775% per annum",
+      "source": "revolver",
+      "section": "Def. Extending Lender Applicable Margin",
+      "quote": "with respect to any RFR Loan 1.775% per annum"
+    },
+    "margin_sofr_stepdowns": {
+      "value": "1.650% if Gross Borrowing Base >= 1.60x Combined Debt Amount (but < 2.00x); 1.525% if >= 2.00x",
+      "source": "revolver",
+      "section": "Def. Extending Lender Applicable Margin",
+      "quote": "with respect to any RFR Loan, 1.650% per annum and (y) if the Gross Borrowing Base"
+    },
+    "commitment_fee": {
+      "value": "0.350% per annum on unused commitments",
+      "source": "revolver",
+      "section": "§2.11(a)",
+      "quote": "accrue at a rate per annum equal to 0.350% on the daily unused amount"
+    },
+    "min_equity": {
+      "value": "$4,980,000,000 plus 25% of net cash proceeds of equity sold after the Third Amendment Effective Date (DRIP excluded)",
+      "source": "revolver",
+      "section": "§6.07(a)",
+      "quote": "$5,100,000,000~~$4,980,000,000, plus (y) 25% of the net cash proceeds of the sale of Equity Interests of the Borrower"
+    },
+    "min_equity_prior": {
+      "value": "$5,100,000,000",
+      "source": "revolver",
+      "section": "§6.07(a), struck text",
+      "quote": "or after the OBDE Merger Date, $5,100,000,000~~$4,980,000,000"
+    },
+    "min_asset_coverage": {
+      "value": "1.50 to 1 at any time",
+      "source": "revolver",
+      "section": "§6.07(b)",
+      "quote": "not permit the Asset Coverage Ratio to be less than 1.50 to 1 at any time"
+    },
+    "change_in_control": {
+      "value": "The Advisor ceases to be the investment advisor for the Borrower",
+      "source": "revolver",
+      "section": "Def. Change in Control",
+      "quote": "“Change in Control” means the Advisor ceases to be the investment advisor for the Borrower"
+    },
+    "net_assets_q3": {
+      "value": "$7,014,902 thousand",
+      "source": "10q",
+      "section": "Balance sheet, Sep 30, 2026",
+      "quote": "| Total Net Assets |  | $ | 7,014,902 |"
+    },
+    "asset_coverage_q3": {
+      "value": "184%",
+      "source": "10q",
+      "section": "Liquidity and Capital Resources",
+      "quote": "our asset coverage ratio was 184% and 178%, respectively"
+    },
+    "revolver_drawn_q3": {
+      "value": "$920,500 thousand",
+      "source": "10q",
+      "section": "Debt table, Sep 30, 2026",
+      "quote": "| Revolving Credit Facility(1)(4) | June 25, 2031 |  | $ | 4,000,000 |  |  | $ | 920,500 |"
+    },
+    "debt_principal_q3": {
+      "value": "$8,291,173 thousand",
+      "source": "10q",
+      "section": "Debt table, Total Debt, Sep 30, 2026",
+      "quote": "| Total Debt |  |  | $ | 11,525,173 |  |  | $ | 8,291,173 |"
+    }
+  },
+  "headroom": {
+    "equity_cushion_musd": 2034.9,
+    "equity_cushion_pct_of_nav": 29.0,
+    "asset_coverage_cushion_pts": 34,
+    "nav_decline_to_breach_acr_musd": 2869.3,
+    "nav_decline_to_breach_acr_pct": 40.9,
+    "binding_covenant": "Minimum shareholders' equity (breached after a ~29% NAV decline, vs ~41% for asset coverage)",
+    "revolver_available_musd": 3042.1,
+    "floor_adjustment_check": "10-Q Part II Item 2: only DRIP shares issued in Q3; DRIP proceeds are excluded, so the floor stays $4.98B."
+  }
+}

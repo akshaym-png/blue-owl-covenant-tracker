@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 at Blue Owl Capital Corp: a covenant tracker</title>
+<style>
+  :root{--ink:#14161a;--mute:#5b616b;--line:#e3e5e8;--bg:#fbfbf9;--card:#fff;--accent:#1f4fd1;--ok:#137a3f;--warn:#b25e00;--strike:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 24px 96px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid #f0d2ad;background:#fff7ee;padding:3px 10px;border-radius:99px}
+  h1{font-size:36px;line-height:1.15;margin:16px 0 8px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:56px 0 12px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .lede{color:var(--mute);font-size:18px;max-width:760px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.g3,.g2{grid-template-columns:1fr}h1{font-size:28px}}
+  .kpi .n{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .kpi .l{color:var(--mute);font-size:14px}
+  .callout{border-left:4px solid var(--accent);background:#f3f6ff;padding:16px 20px;border-radius:0 10px 10px 0;margin:24px 0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:#f6f7f8}
+  tr:last-child td{border-bottom:0}
+  .q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#3d434c;background:#f6f7f8;padding:2px 6px;border-radius:4px}
+  del{color:var(--strike)} ins{text-decoration:none;background:#e6f4ea;color:var(--ok);padding:0 3px;border-radius:3px}
+  .pass{color:var(--ok);font-weight:600} .bar{height:8px;background:#e9ecef;border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar span{display:block;height:100%;background:var(--ok)}
+  .muted{color:var(--mute)} .small{font-size:13.5px}
+  a{color:var(--accent)}
+  ol.steps{padding-left:20px} ol.steps li{margin-bottom:8px}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<span class="tag">Hypothetical deployment · public filings only</span>
+<h1>Week 1 at Blue Owl Capital Corp:<br>a covenant tracker with every number cited</h1>
+<p class="lede">I picked a real public BDC and asked what an AI Strategist would do in the first week if Blue Owl had just signed with Hebbia. I'd start with one high-value workflow, prove the answers are right, then lay out where to expand. Blue Owl isn't a named Hebbia customer as far as I know. Everything here comes from its SEC filings.</p>
+
+<div class="callout">
+  <h3>The finding</h3>
+  <p style="margin:0">Blue Owl's tightest covenant on its $4B Truist revolver is the <b>minimum equity floor</b>, not the 150% asset coverage test BDCs are best known for. Net assets could fall about <b>29%</b> before the equity test breaks, versus about <b>41%</b> for asset coverage. The lenders also <b>lowered that floor from $5.10B to $4.98B</b> in the June 2026 amendment, the same year net assets fell from $7.40B to $7.01B.</p>
+</div>
+
+<div class="grid g3">
+  <div class="card kpi"><div class="n">$2.03B</div><div class="l">Equity cushion above the $4.98B floor (Q3 2026)</div></div>
+  <div class="card kpi"><div class="n">184% <span class="muted" style="font-size:18px">vs 150%</span></div><div class="l">Asset coverage vs covenant minimum</div></div>
+  <div class="card kpi"><div class="n">16 / 16</div><div class="l">Fields correct, every quote verified word for word in the source</div></div>
+</div>
+
+<h2>1. Covenant headroom</h2>
+<table>
+  <tr><th>Covenant</th><th>Limit</th><th>Q3 2026 actual</th><th>Headroom</th><th>Source</th></tr>
+  <tr><td>Minimum shareholders' equity</td><td>$4.98B (+25% of new equity raised, ex-DRIP)</td><td>$7.01B</td><td><b>$2.03B</b>, NAV can fall ~29.0%</td><td>Revolver §6.07(a); 10-Q balance sheet</td></tr>
+  <tr><td>Asset coverage ratio</td><td>≥ 1.50 to 1, at any time</td><td>184%</td><td><b>34 pts</b>, NAV can fall ~40.9%*</td><td>Revolver §6.07(b); 10-Q Liquidity</td></tr>
+  <tr><td>Revolver availability</td><td>$4.00B commitment</td><td>$920.5M drawn</td><td><b>$3.04B</b> available</td><td>10-Q debt table</td></tr>
+</table>
+<p class="small muted" style="margin-top:8px">*Approximation: ACR ≈ (net assets + debt) / debt, with debt held flat at $8.29B principal. The floor-adjustment check passed: the only shares issued in Q3 were through the dividend reinvestment plan (DRIP), which doesn't raise the floor, so it stays at $4.98B.</p>
+
+<h2>2. What the June 2026 amendment changed</h2>
+<p>The filing is a redline. Here's what the lenders actually changed:</p>
+<table>
+  <tr><th>Term</th><th>Change</th><th>Where</th></tr>
+  <tr><td>Equity floor</td><td><del>$5,100,000,000</del> <ins>$4,980,000,000</ins></td><td>§6.07(a)</td></tr>
+  <tr><td>Maturity</td><td><del>Nov 22, 2029</del> <ins>Jun 25, 2031</ins></td><td>Def. "Extended Maturity Date"</td></tr>
+  <tr><td>Revolving period ends</td><td><del>Nov 22, 2028</del> <ins>Jun 25, 2030</ins></td><td>Def. "Extended Commitment Termination Date"</td></tr>
+  <tr><td>Accordion cap</td><td><del>$5,500,000,000</del> <ins>$6,000,000,000</ins></td><td>§2.08</td></tr>
+  <tr><td>Facility size</td><td><del>$4,025,000,000</del> <ins>$4,000,000,000</ins></td><td>8-K Item 1.01; 10-Q</td></tr>
+</table>
+
+<h2>3. Every extracted term, with its source</h2>
+<table>
+  <tr><th>Field</th><th>Value</th><th>Exact quote from the filing</th></tr>
+  <tr><td>Facility size</td><td>$4.00B ($3.925B revolver + $75M term loan)</td><td><span class="q">revolving credit facility commitments in the principal amount of $4.00 billion</span> <span class="muted small">(10-Q)</span></td></tr>
+  <tr><td>Accordion max</td><td>$6.00B</td><td><span class="q">…OBDE Merger Date $5,500,000,000~~$6,000,000,000</span></td></tr>
+  <tr><td>Revolving period ends</td><td>Jun 25, 2030</td><td><span class="q">“Extended Commitment Termination Date” means … ~~2028~~2030.</span></td></tr>
+  <tr><td>Maturity</td><td>Jun 25, 2031</td><td><span class="q">earliest to occur of (a) ~~November 22, 2029~~June 25, 2031</span></td></tr>
+  <tr><td>Admin agent</td><td>Truist Bank</td><td><span class="q">TRUIST BANK, as Administrative Agent</span></td></tr>
+  <tr><td>SOFR margin</td><td>1.775%</td><td><span class="q">with respect to any RFR Loan 1.775% per annum</span></td></tr>
+  <tr><td>Margin step-downs</td><td>1.650% at ≥1.60x BB coverage; 1.525% at ≥2.00x</td><td><span class="q">with respect to any RFR Loan, 1.650% per annum and (y) if the Gross Borrowing Base…</span></td></tr>
+  <tr><td>Commitment fee</td><td>0.350% on unused</td><td><span class="q">accrue at a rate per annum equal to 0.350% on the daily unused amount</span></td></tr>
+  <tr><td>Min equity</td><td>$4.98B + 25% of new equity</td><td><span class="q">$5,100,000,000~~$4,980,000,000, plus (y) 25% of the net cash proceeds…</span></td></tr>
+  <tr><td>Min asset coverage</td><td>1.50 to 1</td><td><span class="q">not permit the Asset Coverage Ratio to be less than 1.50 to 1 at any time</span></td></tr>
+  <tr><td>Change of control</td><td>Advisor is replaced</td><td><span class="q">“Change in Control” means the Advisor ceases to be the investment advisor for the Borrower</span></td></tr>
+  <tr><td>Net assets (9/30/26)</td><td>$7,014.9M</td><td><span class="q">| Total Net Assets | | $ | 7,014,902 |</span> <span class="muted small">(10-Q, $000s)</span></td></tr>
+  <tr><td>Asset coverage (9/30/26)</td><td>184%</td><td><span class="q">our asset coverage ratio was 184% and 178%, respectively</span></td></tr>
+  <tr><td>Revolver drawn</td><td>$920.5M</td><td><span class="q">| Revolving Credit Facility(1)(4) | June 25, 2031 | … | 920,500 |</span></td></tr>
+  <tr><td>Total debt principal</td><td>$8,291.2M</td><td><span class="q">| Total Debt | | | $ | 11,525,173 | … | 8,291,173 |</span></td></tr>
+</table>
+
+<h2>4. How I know it's right</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3>Two checks, no AI in the grader</h3>
+    <p class="small">A plain Python script compares each value to an answer key I built by hand from the filings. It also confirms that every quote appears word for word in the source document.</p>
+    <div class="small"><span class="pass">16/16</span> values correct<div class="bar"><span style="width:100%"></span></div></div>
+    <div class="small" style="margin-top:10px"><span class="pass">16/16</span> quotes found in source<div class="bar"><span style="width:100%"></span></div></div>
+  </div>
+  <div class="card">
+    <h3>Does the grader actually catch mistakes?</h3>
+    <p class="small">I fed it five realistic errors: the old maturity date, the old equity floor, the Dec 2025 balance-sheet column, the stale facility size on the cover page, and a made-up quote. <span class="pass">It caught all five.</span></p>
+    <p class="small muted">Fresh-session check: a new Claude Code session that only saw the skill file and the two filings scored 16/16 on its first pass without opening the answer key. Caveat: I wrote the skill's Traps section after studying this agreement, and one example in it gives away the equity-floor answer, so the real test is a document the skill hasn't seen. That's next.</p>
+  </div>
+</div>
+
+<h3 style="margin-top:24px">What makes these documents hard</h3>
+<ol class="steps small">
+  <li><b>Redlines.</b> Deleted text sits right next to the new text (<span class="q">~~$5.1B~~$4.98B</span>). A careless read picks up the old number.</li>
+  <li><b>Two lender classes.</b> Maturity and pricing are defined separately for extending and non-extending lenders.</li>
+  <li><b>Two columns.</b> The 10-Q puts Sep 2026 next to Dec 2025, and grabbing the wrong one changes the answer by $380M.</li>
+  <li><b>Moving floors.</b> The equity floor rises with new stock sales, so you have to check share issuance before you trust $4.98B.</li>
+</ol>
+
+<h2>5. The 90-day plan: land, prove, expand</h2>
+<p>This follows the OHA pattern Hebbia has published: start with one high-value use case, measure it, then reinvest in what works.</p>
+<table>
+  <tr><th>Phase</th><th>Team</th><th>Use case</th><th>Why this order</th></tr>
+  <tr><td><b>Days 1–30</b><br>Land</td><td>CFO / Treasury</td><td>Covenant and facility tracker across all 19 debt instruments (revolver, 3 SPV facilities, 6 CLOs, 9 note series)</td><td>Small team, public documents, answers you can check. It builds trust on the hardest document type.</td></tr>
+  <tr><td><b>Days 31–60</b><br>Expand</td><td>Portfolio management</td><td>Same skill pointed at the borrowers: covenant headroom across 233 portfolio companies from their compliance packages</td><td>The biggest prize. Same workflow at roughly 12x the document volume.</td></tr>
+  <tr><td><b>Days 61–90</b><br>Expand</td><td>Underwriting</td><td>Searchable IC memo and precedent-terms library ("pricing on past deals over $50M EBITDA with leverage above 6x")</td><td>Reuses the extraction work. Helps new analysts get up to speed.</td></tr>
+  <tr><td><b>Next</b></td><td>Origination</td><td>Refinancing-signal watch on public borrowers and sponsors</td><td>Moves from saving time to finding revenue.</td></tr>
+</table>
+
+<h3 style="margin-top:24px">ROI math (assumptions labeled, so change them)</h3>
+<table>
+  <tr><th>Use case</th><th>Formula</th><th>Hours saved / yr</th></tr>
+  <tr><td>Treasury covenant tracking</td><td>19 instruments × 4 hrs × 4 quarters × 50% saved</td><td>152</td></tr>
+  <tr><td>Portfolio covenant monitoring</td><td>233 companies × 3 hrs × 4 quarters × 50% saved</td><td>1,398</td></tr>
+  <tr><td>Underwriting first pass</td><td>150 deals screened × 8 hrs × 50% saved</td><td>600</td></tr>
+  <tr><td><b>Total</b></td><td>× $150/hr fully loaded analyst cost</td><td><b>2,150 hrs ≈ $323K/yr</b></td></tr>
+</table>
+<p class="small muted" style="margin-top:8px">Assumptions: hours per review, % saved and $150/hr are my estimates, not Blue Owl data. Instrument and company counts come from the Q3 2026 10-Q. Note the land phase alone is small (about 152 hrs). The ROI comes from expansion, which is why the plan is sequenced this way. It also leaves out the value of catching a covenant problem a quarter early.</p>
+
+<h3 style="margin-top:24px">How I'd measure adoption</h3>
+<ul class="small">
+  <li>Weekly active users per team, with seats moved to the people who actually use them (OHA tied licenses to consistent use)</li>
+  <li>Accuracy on a fixed test set, re-run every time a new document type is added</li>
+  <li>Time to first answer on a new facility, compared with the manual baseline</li>
+</ul>
+
+<h2>6. How I built it</h2>
+<ol class="steps small">
+  <li>Pulled Blue Owl's June 2026 credit agreement amendment and Q3 2026 10-Q from SEC EDGAR (free).</li>
+  <li>Wrote the workflow as a Claude Code skill with step-by-step checkpoints: extract, verify the quote, take the current value not the struck one, use the right column, compute headroom.</li>
+  <li>Built an answer key by hand and a Python grader that checks values and quotes with no AI involved.</li>
+  <li>Tested the grader with five planted mistakes, and fixed a bug where it marked correct dates wrong.</li>
+  <li>Total cost: $0 (Claude Code on a Pro plan, GitHub, Vercel free tier).</li>
+</ol>
+<p class="small">Code, skill file, answer key and grader: <a href="https://github.com/akshaym-png/blue-owl-covenant-tracker">github.com/akshaym-png/blue-owl-covenant-tracker</a></p>
+
+<footer>
+  Built by Akshay Mehta for Hebbia's AI Strategist role. Sources: <a href="https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696dex101.htm">Third Amendment to Revolving Credit Agreement (Jun 2026)</a> · <a href="https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm">Q3 2026 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696d8k.htm">8-K (Jun 30, 2026)</a>. Not investment advice. Not affiliated with Blue Owl or Hebbia.
+</footer>
+</div>
+</body>
+</html>
