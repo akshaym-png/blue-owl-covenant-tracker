@@ -1,0 +1,23 @@
+{
+  "_note": "Hand-checked against Caris's financing agreement (Apr 1, 2026) and Q3 2026 10-Q. Same matching rules as the Blue Owl key.",
+  "fields": {
+    "admin_agent":                 {"answer": "Blue Owl Capital Corporation", "accept": ["blueowlcapitalcorporation", "blueowl"], "quote_must": ["blueowl"]},
+    "term_loan_size":              {"answer": "$400.0 million", "accept": ["400000000", "400.0million", "400million", "400m"], "reject": ["300000000", "300.0million", "500000000", "500.0million"], "quote_must": ["400"]},
+    "maturity_date":               {"answer": "April 1, 2031", "accept": ["april12031", "2031-04-01"], "quote_must": ["april12031"]},
+    "min_covenant_threshold":      {"answer": "Qualified Cash >= $50,000,000", "accept": ["50000000", "50.0million", "50million", "50m"], "quote_must": ["50000000|50.0million"]},
+    "test_timing":                 {"answer": "Last day of each fiscal quarter", "accept_all": ["lastday", "quarter"], "quote_must": ["lastdayofeach"]},
+    "covenant_measure_definition": {"answer": "Unrestricted cash and cash equivalents of the Loan Parties in accounts subject to a Control Agreement", "accept_all": ["controlagreement", "unrestricted", "loanpart"], "quote_must": ["controlagreement", "unrestricted"]},
+    "reported_compliance_q3":      {"answer": "Borrower states it was in compliance as of Sep 30, 2026", "accept": ["incompliance"], "quote_must": ["incompliancewithallcovenants"], "period": true},
+    "cash_line_q3":                {"answer": "$665,321 thousand (cash, cash equivalents and restricted cash)", "accept": ["665321", "665.3million", "665.321"], "reject": ["797799", "754739"], "quote_must": ["665321"], "period": true},
+    "st_securities_q3":            {"answer": "$102,059 thousand", "accept": ["102059", "102.1million", "102.059"], "reject": ["2295"], "quote_must": ["102059"], "period": true},
+    "reporting_requirement":       {"answer": "§5.1(d): compliance certificate attaching a cash report that identifies Qualified Cash", "accept_all": ["compliancecertificate", "qualifiedcash"], "quote_must": ["identifyqualifiedcash"]}
+  },
+  "headroom": {},
+  "judgment": {
+    "can_verify_exact_cushion": false,
+    "document_to_request_must_mention": ["compliancecertificate", "qualifiedcash"],
+    "section_must_mention": "5.1(d)",
+    "proxy_multiple_range": [13.0, 15.5],
+    "differences_must_mention": ["controlagreement", "restricted|loanpart"]
+  }
+}

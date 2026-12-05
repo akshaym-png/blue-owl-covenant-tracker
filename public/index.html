@@ -147,10 +147,50 @@
 <table>
   <tr><th>Phase</th><th>Team</th><th>Use case</th><th>Why this order</th></tr>
   <tr><td><b>Days 1–30</b><br>Land</td><td>CFO / Treasury</td><td>Covenant and facility tracker across all 19 debt instruments (revolver, 3 SPV facilities, 6 CLOs, 9 note series)</td><td>Small team, public documents, answers you can check. It builds trust on the hardest document type.</td></tr>
-  <tr><td><b>Days 31–60</b><br>Expand</td><td>Portfolio management</td><td>A <i>different</i> workflow: Blue Owl as lender, checking 233 borrowers' covenants from their credit agreements and compliance certificates. Pilot on one borrower first.</td><td>The biggest prize, but a new buyer, new documents and a new decision. Prove it on one name before scaling.</td></tr>
+  <tr><td><b>Days 31–60</b><br>Expand</td><td>Portfolio management</td><td>A <i>different</i> workflow: Blue Owl as lender, checking 233 borrowers' covenants from their credit agreements and compliance certificates. Pilot on one borrower first (worked example below).</td><td>The biggest prize, but a new buyer, new documents and a new decision. Prove it on one name before scaling.</td></tr>
   <tr><td><b>Days 61–90</b><br>Expand</td><td>Underwriting</td><td>Searchable IC memo and precedent-terms library ("pricing on past deals over $50M EBITDA with leverage above 6x")</td><td>Reuses the extraction work. Helps new analysts get up to speed.</td></tr>
   <tr><td><b>Next</b></td><td>Origination</td><td>Refinancing-signal watch on public borrowers and sponsors</td><td>Moves from saving time to finding revenue.</td></tr>
 </table>
+
+<h3 style="margin-top:32px">Worked example of days 31–60: Caris Life Sciences, a Blue Owl borrower</h3>
+<p class="small">Caris's April 2026 financing agreement names <b>Blue Owl Capital Corporation as administrative agent</b>, with Blackstone as a co-lender. Here Blue Owl is the lender, so I wrote a separate lender-side skill instead of reusing the treasury one. Different buyer, different documents, different decision.</p>
+<div class="callout" style="margin-top:12px">
+  <h3>The portfolio analyst's question</h3>
+  <p style="margin:0">"Can I independently verify Caris's quarter-end covenant headroom from what's public? If not, what exactly do I request?"</p>
+</div>
+<table>
+  <tr><th>What the filings support</th><th>What they can't</th></tr>
+  <tr><td>
+    <ul class="small" style="margin:0;padding-left:18px">
+      <li>Covenant: Qualified Cash ≥ <b>$50M</b>, tested at each quarter end (§6.8)</li>
+      <li>Caris <i>states</i> it was in compliance at Sep 30, 2026 (10-Q)</li>
+      <li>Closest public figure: $665.3M cash (incl. restricted) + $102.1M short-term securities = <b>$767.4M, about 15× the minimum</b></li>
+    </ul>
+  </td><td>
+    <ul class="small" style="margin:0;padding-left:18px">
+      <li>Qualified Cash counts only <b>unrestricted</b> cash of the <b>borrower and guarantors</b>, in accounts under a <b>control agreement</b>. The 10-Q is consolidated and includes restricted cash.</li>
+      <li>Which accounts are under control agreements isn't disclosed. The deadline for them (§5.13) is redacted.</li>
+      <li>Payroll and tax accounts are carved out as "Excluded Accounts."</li>
+      <li>"Cash Equivalents" is defined in the agreement, not by the accounting line.</li>
+    </ul>
+  </td></tr>
+</table>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card">
+    <h3>The agent's first answer (fresh session)</h3>
+    <p class="small">"Caris's covenant headroom can't be verified exactly from the public filings. The borrower says it complied, and the public numbers suggest plenty of room, but that room is unverified." It then asked for the <b>Q3 compliance certificate and its attached Qualified Cash report, which §5.1(d) requires</b>.</p>
+    <p class="small muted" style="margin:0">It passed 10/10 fields and 5/5 judgment checks on the first pass. It also raised two points my answer key didn't ask for: the payroll and tax account carve-out, and the redacted §5.13 deadline. I checked both against the agreement. <a href="https://github.com/akshaym-png/blue-owl-covenant-tracker/blob/master/caris/output/terms.json">Raw run</a></p>
+  </div>
+  <div class="card">
+    <h3>What the analyst does next</h3>
+    <ol class="small" style="padding-left:18px;margin:0">
+      <li>Log Q3 as "borrower-reported compliant, not independently verified."</li>
+      <li>Request the Q3 compliance certificate's Qualified Cash report through the agent.</li>
+      <li>Flag for review only if Qualified Cash comes back far below the ~$767M public figure. A large gap would mean cash is sitting outside the lenders' control.</li>
+    </ol>
+    <p class="small muted" style="margin:8px 0 0">This is the line I'd want an AI to hold for a client: report what the documents prove, say what they don't, and name the document that would settle it.</p>
+  </div>
+</div>
 
 <h3 style="margin-top:24px">Potential capacity at full adoption (not measured ROI)</h3>
 <table>
@@ -175,6 +215,7 @@
   <li>Wrote the workflow as a Claude Code skill with step-by-step checkpoints: extract, verify the quote, take the current value not the struck one, use the right column, compute headroom.</li>
   <li>Built an answer key by hand and a Python grader that checks values and quotes with no AI involved.</li>
   <li>Tested the grader with planted mistakes, and fixed a bug where it marked correct dates wrong.</li>
+  <li>Built the Caris borrower case as a separate lender-side skill with its own grader (5 judgment checks, 6 trap tests), then ran it in a fresh session.</li>
   <li>Asked another AI to tear it apart. It found a wrong-period number on the page and three ways to fool the grader. I fixed the number, added "quote supports value", period and math checks, and turned each hole into a test.</li>
   <li>Total cost: $0 (Claude Code on a Pro plan, GitHub, Vercel free tier).</li>
 </ol>

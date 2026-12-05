@@ -67,6 +67,19 @@ The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, w
 | Days 61–90 | Underwriting | IC memo and precedent-terms library |
 | Next | Origination | Refinancing-signal watch |
 
+### Worked example of days 31–60: Caris Life Sciences (`caris/`)
+
+Caris's April 2026 financing agreement names Blue Owl Capital Corporation as administrative agent. Here Blue Owl is the lender, so this is a separate lender-side skill, not the treasury one reused.
+
+**The analyst's question:** "Can I verify Caris's quarter-end covenant headroom from public filings? If not, what do I request?"
+
+**The agent's first answer (fresh session, 10/10 fields, 5/5 judgment checks):** No, not exactly. The covenant is Qualified Cash ≥ $50M (§6.8). Caris *states* it complied at Sep 30, 2026, and public cash plus securities are about $767M (~15x). But Qualified Cash counts only unrestricted cash of the borrower and guarantors, held in accounts under control agreements. Those accounts aren't disclosed, the §5.13 deadline is redacted, and payroll and tax accounts are excluded. Request the Q3 compliance certificate's Qualified Cash report (§5.1(d)).
+
+```bash
+python3 caris/eval/score.py        # grade the run
+python3 caris/eval/trap_tests.py   # 6 planted mistakes, all caught
+```
+
 **Potential capacity at full adoption (not measured ROI):** about 2,150 analyst hours a year (≈ $323K at $150/hr). Hours per review, % saved and the hourly rate are my estimates, and the counts come from the 10-Q. The treasury pilot is only about $23K of that. Real ROI would need measured time saved including human review, actual usage, and license cost.
 
 ## Sources

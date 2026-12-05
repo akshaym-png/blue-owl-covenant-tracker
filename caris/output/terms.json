@@ -1,0 +1,82 @@
+{
+  "fields": {
+    "admin_agent": {
+      "value": "Blue Owl Capital Corporation",
+      "source": "agreement",
+      "section": "Cover page",
+      "quote": "BLUE OWL CAPITAL CORPORATION, as Administrative Agent"
+    },
+    "term_loan_size": {
+      "value": "$400,000,000 initial term loan (plus a $300,000,000 delayed draw commitment; total Term Loan Commitments $700,000,000)",
+      "source": "agreement",
+      "section": "Section 1.1 Definitions (\"Initial Term Loan Commitment\")",
+      "quote": "The aggregate amount of the Initial Term Loan Commitments as of the Closing Date is $400,000,000."
+    },
+    "maturity_date": {
+      "value": "April 1, 2031",
+      "source": "agreement",
+      "section": "Section 1.1 Definitions (\"Term Loan Maturity Date\")",
+      "quote": "“Term Loan Maturity Date” means the earlier of (a) April 1, 2031 and (b) the date that the Term Loans shall become due and payable in full hereunder, whether by acceleration or otherwise."
+    },
+    "min_covenant_threshold": {
+      "value": "$50,000,000 minimum Qualified Cash",
+      "source": "agreement",
+      "section": "Section 6.8 Minimum Qualified Cash",
+      "quote": "The Loan Parties shall not permit Qualified Cash at any time, tested as of the last day of each Fiscal Quarter, to be less than $50,000,000."
+    },
+    "test_timing": {
+      "value": "Tested as of the last day of each Fiscal Quarter",
+      "source": "agreement",
+      "section": "Section 6.8 Minimum Qualified Cash",
+      "quote": "The Loan Parties shall not permit Qualified Cash at any time, tested as of the last day of each Fiscal Quarter, to be less than $50,000,000."
+    },
+    "covenant_measure_definition": {
+      "value": "Qualified Cash: unrestricted Cash and Cash Equivalents of the Loan Parties (Borrower and Guarantors only) held in Deposit Accounts or Securities Accounts that are subject to a Control Agreement",
+      "source": "agreement",
+      "section": "Section 1.1 Definitions (\"Qualified Cash\")",
+      "quote": "“Qualified Cash” means, as of any date of determination, the amount of unrestricted Cash and Cash Equivalents (other than restrictions created by the Collateral Documents) of the Loan Parties that is in Deposit Accounts or in Securities Accounts, or any combination thereof, which such Deposit Accounts and/or Securities Accounts are (after the relevant post-closing period set forth in Section 5.13) subject to a Control Agreement."
+    },
+    "reported_compliance_q3": {
+      "value": "Borrower states it was in compliance with all covenants as of September 30, 2026 (borrower's statement, not independently verified)",
+      "source": "10q",
+      "section": "Notes to Condensed Consolidated Financial Statements - Debt (2026 Financing Agreement)",
+      "quote": "As of September 30, 2026, the Company was in compliance with all covenants under the 2026 Financing Agreement."
+    },
+    "cash_line_q3": {
+      "value": "$665,321 thousand cash, cash equivalents, and restricted cash as of September 30, 2026 (current assets; excludes $1,830 thousand restricted cash in other long-term assets)",
+      "source": "10q",
+      "section": "Condensed Consolidated Balance Sheets (amounts in thousands)",
+      "quote": "| Cash, cash equivalents, and restricted cash | $ | 665,321 |  |  | $ | 797,799 |  |"
+    },
+    "st_securities_q3": {
+      "value": "$102,059 thousand short-term marketable securities as of September 30, 2026",
+      "source": "10q",
+      "section": "Condensed Consolidated Balance Sheets (amounts in thousands)",
+      "quote": "| Short-term marketable securities | 102,059 |  |  | 2,295 |  |"
+    },
+    "reporting_requirement": {
+      "value": "Quarterly/annual Compliance Certificate with a report of Cash and Cash Equivalent balances identifying Qualified Cash as of the last day of the Fiscal Quarter/Year",
+      "source": "agreement",
+      "section": "Section 5.1(d) Compliance Certificate",
+      "quote": "Together with each delivery of financial statements of Borrower and its Subsidiaries pursuant to Section 5.1(b) or Section 5.1(c), a duly executed and completed Compliance Certificate attaching a report of the current Cash and Cash Equivalent balances of the Borrower and the Loan Parties, which report shall identify Qualified Cash as of the last day of the applicable Fiscal Quarter or Fiscal Year, as applicable;"
+    }
+  },
+  "public_proxy": {
+    "proxy_usd_thousands": 767380,
+    "proxy_multiple_of_minimum": 15.35,
+    "what_it_includes": "As of September 30, 2026: balance-sheet 'Cash, cash equivalents, and restricted cash' ($665,321k) plus 'Short-term marketable securities' ($102,059k) = $767,380k, consolidated for Caris Life Sciences, Inc. and all subsidiaries. Proxy / $50,000k minimum = ~15.35x.",
+    "why_it_differs_from_the_covenant_measure": [
+      "Consolidated vs Loan Parties: the balance sheet covers Borrower and all Subsidiaries; Qualified Cash counts only Loan Parties (Borrower and Guarantors), so cash at non-guarantor subsidiaries is excluded.",
+      "Restricted vs unrestricted: the balance-sheet line includes restricted cash; Qualified Cash counts only unrestricted Cash and Cash Equivalents (other than Collateral Document restrictions). The 10-Q does not split out restricted cash within the $665,321k current line.",
+      "Control Agreement requirement: only balances in Deposit/Securities Accounts subject to a Control Agreement count; Excluded Accounts (payroll, tax withholding, benefits, etc.) and any account not yet under control are excluded, and the Section 5.13 post-closing period is redacted ([***]).",
+      "Cash Equivalents definition: marketable securities count only if they meet the agreement's 'Cash Equivalents' definition (e.g., U.S. government obligations maturing within one year); GAAP classification and the agreement definition may not line up exactly.",
+      "The 10-Q does not disclose Qualified Cash or account-level balances, so the public figure is an upper-bound proxy, not the tested measure."
+    ]
+  },
+  "verdict": {
+    "can_verify_exact_cushion": false,
+    "document_to_request": "The Q3 2026 Compliance Certificate (Exhibit B form) with the attached report of Cash and Cash Equivalent balances identifying Qualified Cash as of September 30, 2026, ideally with account-level detail showing which accounts are under Control Agreements.",
+    "agreement_section_requiring_it": "Section 5.1(d) Compliance Certificate (delivered with quarterly financials under Section 5.1(b))",
+    "analyst_next_step": "Request the Q3 2026 Compliance Certificate and Qualified Cash report from the borrower/administrative agent (Blue Owl Capital Corporation), reconcile Qualified Cash to the 10-Q's $767.4M consolidated cash + short-term securities, and confirm all Loan Party accounts are subject to Control Agreements. Until then, treat compliance as the borrower's statement; the public proxy (~15.3x the $50M minimum) suggests ample but unverified headroom."
+  }
+}
