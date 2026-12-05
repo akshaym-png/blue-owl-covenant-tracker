@@ -4,26 +4,30 @@
 
 A hypothetical Hebbia deployment, built only from public SEC filings. I wanted to show what I'd do in the first week as an AI Strategist: pick one high-value workflow, prove the answers are right, then lay out where to expand.
 
-Blue Owl isn't a named Hebbia customer as far as I know. Nothing here is investment advice.
+An independent case study using public filings only. Not investment advice.
 
 ## The finding
 
-Blue Owl's tightest covenant on its $4B Truist revolver is the **minimum equity floor**, not the 150% asset coverage test BDCs are best known for. Net assets could fall about **29%** before that test breaks, versus about **41%** for asset coverage. The lenders also **lowered the floor from $5.10B to $4.98B** in the June 2026 amendment, the same year net assets dropped from $7.40B to $7.01B.
+Blue Owl's tightest covenant on its $4B Truist revolver is the **minimum equity floor**, not the 150% asset coverage test BDCs are best known for. Net assets could fall about **29%** before that test breaks, versus about **41%** for asset coverage, if debt stays flat. The June 2026 amendment also **lowered the floor from $5.10B to $4.98B**. (Net assets fell $382M over 2026 so far, but that includes distributions and buybacks, so the filings don't show the cut was a response to losses.)
+
+**What I'd tell treasury:** at 184%, Blue Owl is already in the 175–200% tier of the borrowing-base rules (§5.13), where concentration limits are tighter than above 200%. The next tier is 9 points away at 175%. Check the latest borrowing-base certificate (not public) to see whether those limits are cutting borrowing capacity.
 
 | Covenant | Limit | Q3 2026 | Headroom |
 |---|---|---|---|
 | Min. shareholders' equity (§6.07(a)) | $4.98B | $7.01B | $2.03B (NAV can fall ~29%) |
 | Asset coverage (§6.07(b)) | ≥ 150% | 184% | 34 pts (NAV can fall ~41%) |
-| Revolver availability | $4.00B | $920.5M drawn | $3.04B |
+| Revolver availability | $4.00B | $920.5M drawn | $3.04B (after $37.4M of letters of credit) |
 
 ## What's in here
 
 ```
 skill/SKILL.md        the agent: a Claude Code skill with step-by-step checkpoints and a self-check loop
 data/                 the two source filings as text (credit agreement amendment + Q3 2026 10-Q)
-output/terms.json     16 extracted fields, each with the exact quote it came from
+output/terms.json     17 extracted fields from a fresh Claude Code run, each with the quote(s) it came from
+output/reference_run.json   the first fresh run (before the grader upgrade)
 eval/answer_key.json  answers I checked by hand against the filings
-eval/score.py         grader: checks every value and confirms every quote exists word for word
+eval/score.py         grader: value, current-vs-stale, quote exists, quote supports value, period, headroom math
+eval/trap_tests.py    9 planted mistakes the grader must catch, plus a check that the page shows the graded numbers
 public/index.html     the live page (deployed on Vercel)
 ```
 
@@ -34,34 +38,36 @@ git clone https://github.com/akshaym-png/blue-owl-covenant-tracker
 cd blue-owl-covenant-tracker
 claude          # open Claude Code, then ask: "run the covenant-tracker skill in skill/SKILL.md"
 python3 eval/score.py
+python3 eval/trap_tests.py
 ```
 
-The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, which only says which fields failed (never the right answer), goes back to the document for those fields, and retries up to 3 times.
+The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, which says which fields failed and which check failed (never the right answer), goes back to the document for those fields, and retries up to 3 times.
 
-## How I know it's right
+## How I know it's right (and what that doesn't prove)
 
-- **16/16 values correct, 16/16 quotes found word for word in the source.** The grader is plain Python, with no AI grading AI.
-- **The grader catches real mistakes.** I planted five: the old maturity date, the old equity floor, the Dec 2025 column, the stale facility size on the cover page, and a made-up quote. It flagged all five.
-- **It caught my own bug too.** The first version marked correct dates as wrong because of how it handled commas. Fixed.
-- **Fresh-session check:** a new Claude Code session that only saw the skill file and the two filings scored 16/16 on its first pass without opening the answer key. Caveat: I wrote the skill's Traps section after studying this agreement, and one example in it gives away the equity-floor answer, so the real test is a document the skill hasn't seen. That's next.
+- **Fresh run: <!--BADGE2-->17/17 fields fully correct, 5/5 headroom numbers<!--/BADGE2-->** against my hand-checked answer key. The session only saw the skill and the two filings.
+- **Five checks per field, no AI in the grader:** the value matches, the current value comes before any stale one, the quote exists word for word, the quote actually contains the value, and quarter-end figures state their date. Then it recomputes the headroom math.
+- **9 for 9 on planted mistakes:** old maturity, old equity floor, Dec 2025 column, stale cover-page size, invented quote, old and new terms swapped, a real quote that doesn't support the value, deleted headroom math, and the $42.2M letters-of-credit figure from the wrong footnote. That last one is a mistake I made on the first version of the page. A reviewer caught it, and now it's a test, along with a check that the page shows the graded numbers.
+- **What it doesn't prove:** that the skill works on a new agreement. I wrote its trap list after studying this one, and in production nobody has tomorrow's answer key. On a new filing, only the quote, support, period and math checks can run, and a person reviews anything that drives a decision.
 
 ## What makes these documents hard
 
 1. **Redlines.** The amendment shows deleted text next to new text (`~~$5,100,000,000~~$4,980,000,000`). A careless read takes the old number.
 2. **Two lender classes.** Maturity and pricing are defined separately for extending and non-extending lenders.
 3. **Two columns.** The 10-Q shows Sep 2026 beside Dec 2025, and grabbing the wrong one misstates net assets by $382M.
-4. **Moving floors.** The equity floor rises by 25% of new stock sales, so you have to check issuance first. (Q3 only had DRIP shares, which don't count, so it stays at $4.98B.)
+4. **Footnotes follow their table's date.** The Sep 2026 debt table says $37.4M of letters of credit. The Dec 2025 table right below it says $42.2M. I grabbed the wrong one the first time.
+5. **Moving floors.** The equity floor rises by 25% of new stock sales, so you have to check issuance first. (Q3 only had DRIP shares, which don't count, so it stays at $4.98B.)
 
 ## The 90-day plan
 
 | Phase | Team | Use case |
 |---|---|---|
 | Days 1–30 (land) | CFO / Treasury | This tracker, across all 19 debt instruments |
-| Days 31–60 | Portfolio management | Same skill on borrower compliance packages for 233 portfolio companies |
+| Days 31–60 | Portfolio management | A *different* workflow: Blue Owl as lender, checking 233 borrowers' covenants from their agreements and compliance certificates. Pilot on one borrower first. |
 | Days 61–90 | Underwriting | IC memo and precedent-terms library |
 | Next | Origination | Refinancing-signal watch |
 
-**ROI, assumptions labeled:** about 2,150 analyst hours a year (≈ $323K at $150/hr) once all three phases are live. Hours per review, % saved and the hourly rate are my estimates. The counts come from the 10-Q. The land phase on its own is small (about 152 hrs). The value comes from expanding, which is why the plan is sequenced this way.
+**Potential capacity at full adoption (not measured ROI):** about 2,150 analyst hours a year (≈ $323K at $150/hr). Hours per review, % saved and the hourly rate are my estimates, and the counts come from the 10-Q. The treasury pilot is only about $23K of that. Real ROI would need measured time saved including human review, actual usage, and license cost.
 
 ## Sources
 - [Third Amendment to Revolving Credit Agreement, Exhibit 10.1 (June 25, 2026)](https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696dex101.htm)

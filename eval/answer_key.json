@@ -1,19 +1,29 @@
 {
-  "_note": "Hand-checked against the source text. 'accept' lists the normalized answers that count as correct (lowercase, no $ , % or spaces).",
-  "facility_size":        {"answer": "$4,000,000,000", "section": "Cover / 8-K Item 1.01", "accept": ["4000000000", "4.0billion", "4billion", "4.00billion"]},
-  "accordion_max":        {"answer": "$6,000,000,000", "section": "§2.08 (commitment increase cap)", "accept": ["6000000000", "6billion", "6.0billion"]},
-  "availability_end":     {"answer": "June 25, 2030", "section": "Def. 'Extended Commitment Termination Date'", "accept": ["june252030", "2030-06-25"]},
-  "maturity_date":        {"answer": "June 25, 2031", "section": "Def. 'Extended Maturity Date'", "accept": ["june252031", "2031-06-25"]},
-  "admin_agent":          {"answer": "Truist Bank", "section": "Preamble", "accept": ["truistbank", "truist"]},
-  "margin_sofr_base":     {"answer": "1.775%", "section": "Def. 'Extending Lender Applicable Margin'", "accept": ["1.775", "177.5bps"]},
-  "margin_sofr_stepdowns":{"answer": "1.650% if Gross Borrowing Base >= 1.60x Combined Debt Amount; 1.525% if >= 2.00x", "section": "Def. 'Extending Lender Applicable Margin'", "accept_all_of": ["1.650", "1.525", "1.60", "2.00"]},
-  "commitment_fee":       {"answer": "0.350% on unused commitments", "section": "§2.11(a)", "accept": ["0.350", "0.35", "35bps"]},
-  "min_equity":           {"answer": "$4,980,000,000 plus 25% of net cash proceeds of equity sold after the Third Amendment Effective Date (ex-DRIP)", "section": "§6.07(a)", "accept_all_of": ["4980000000|4.98billion", "25"]},
-  "min_equity_prior":     {"answer": "$5,100,000,000", "section": "§6.07(a) (struck text)", "accept": ["5100000000", "5.1billion", "5.10billion"]},
-  "min_asset_coverage":   {"answer": "1.50 to 1 at any time", "section": "§6.07(b)", "accept": ["1.50to1", "1.5to1", "150", "1.50x", "1.5x", "1.50:1", "1.50to1atanytime"]},
-  "change_in_control":    {"answer": "The Advisor ceases to be the investment advisor for the Borrower", "section": "Def. 'Change in Control'", "accept_all_of": ["advisor", "cease"]},
-  "net_assets_q3":        {"answer": "$7,014,902 thousand", "section": "10-Q balance sheet, Sep 30, 2026", "accept": ["7014902", "7014902000", "7.01billion", "7.015billion", "7014.9million"]},
-  "asset_coverage_q3":    {"answer": "184%", "section": "10-Q Liquidity", "accept": ["184", "1.84"]},
-  "revolver_drawn_q3":    {"answer": "$920,500 thousand", "section": "10-Q debt table, Sep 30, 2026", "accept": ["920500", "920500000", "920.5million"]},
-  "debt_principal_q3":    {"answer": "$8,291,173 thousand", "section": "10-Q debt table, Total Debt", "accept": ["8291173", "8291173000", "8.29billion", "8291.2million"]}
+  "_note": "Hand-checked against the source text. Values are compared after lowercasing and removing spaces, $, commas, % and table markup. accept = any of these counts; accept_all = every group must appear ('a|b' = either). reject = stale values (old terms, wrong period); if one appears before the right answer, the field fails. quote_must = every group must appear inside the cited quote(s), so the quote has to support the value. period = the value must state the Sep 30, 2026 as-of date.",
+  "fields": {
+    "facility_size":         {"answer": "$4,000,000,000", "accept": ["4000000000", "4.00billion", "4.0billion", "4billion", "4.00b", "4.0b"], "reject": ["4025000000", "4.025", "2985000000"], "quote_must": ["4.00billion|4000000000|4000000"]},
+    "accordion_max":         {"answer": "$6,000,000,000", "accept": ["6000000000", "6.0billion", "6billion", "6.00billion"], "reject": ["5500000000", "5.5billion"], "quote_must": ["6000000000|6.0billion|6billion"]},
+    "availability_end":      {"answer": "June 25, 2030", "accept": ["june252030", "2030-06-25"], "reject": ["november222028", "nov222028", "2028-11-22"], "quote_must": ["2030"]},
+    "maturity_date":         {"answer": "June 25, 2031", "accept": ["june252031", "2031-06-25"], "reject": ["november222029", "nov222029", "2029-11-22"], "quote_must": ["2031"]},
+    "admin_agent":           {"answer": "Truist Bank", "accept": ["truist"], "quote_must": ["truist"]},
+    "margin_sofr_base":      {"answer": "1.775%", "accept": ["1.775"], "quote_must": ["1.775"]},
+    "margin_sofr_stepdowns": {"answer": "1.650% at >=1.60x Combined Debt Amount; 1.525% at >=2.00x", "accept_all": ["1.650|1.65", "1.525", "1.60|1.6x", "2.00|2.0x|2x"], "quote_must": ["1.650", "1.525"]},
+    "commitment_fee":        {"answer": "0.350% on unused", "accept": ["0.350", "0.35"], "quote_must": ["0.350"]},
+    "min_equity":            {"answer": "$4,980,000,000 + 25% of net cash proceeds of equity sold after the Third Amendment Effective Date (ex-DRIP)", "accept_all": ["4980000000|4.98billion|4.98b", "25"], "reject": ["5100000000", "5.1billion", "5.10billion"], "quote_must": ["4980000000", "25"]},
+    "min_equity_prior":      {"answer": "$5,100,000,000", "accept": ["5100000000", "5.1billion", "5.10billion"], "quote_must": ["5100000000"]},
+    "min_asset_coverage":    {"answer": "1.50 to 1 at any time", "accept": ["1.50to1", "1.5to1", "150", "1.50x", "1.5x", "1.50:1"], "quote_must": ["1.50to1"]},
+    "change_in_control":     {"answer": "The Advisor ceases to be the investment advisor", "accept_all": ["advisor", "cease"], "quote_must": ["advisorceases"]},
+    "net_assets_q3":         {"answer": "$7,014,902 thousand", "accept": ["7014902", "7.015billion", "7.01billion", "7.015b"], "reject": ["7397279", "7.40billion", "7.397"], "quote_must": ["7014902"], "period": true},
+    "asset_coverage_q3":     {"answer": "184%", "accept": ["184"], "reject": ["178"], "quote_must": ["184"], "period": true},
+    "revolver_drawn_q3":     {"answer": "$920,500 thousand", "accept": ["920500", "920.5million", "920.5m"], "reject": ["1012000", "1.012billion"], "quote_must": ["920500|920.5"], "period": true},
+    "letters_of_credit_q3":  {"answer": "$37.4 million", "accept": ["37.4"], "reject": ["42.2"], "quote_must": ["37.4"], "period": true},
+    "debt_principal_q3":     {"answer": "$8,291,173 thousand", "accept": ["8291173", "8.29billion", "8.291billion", "8291.2"], "reject": ["9390288"], "quote_must": ["8291173"], "period": true}
+  },
+  "headroom": {
+    "equity_cushion_usd_thousands":   {"answer": 2034902, "tolerance": 1000},
+    "equity_cushion_pct":             {"answer": 29.0, "tolerance": 0.2},
+    "acr_cushion_pts":                {"answer": 34, "tolerance": 0.5},
+    "acr_nav_decline_pct":            {"answer": 40.9, "tolerance": 0.3},
+    "acr_points_to_next_bb_trigger":  {"answer": 9, "tolerance": 0.5}
+  }
 }

@@ -41,17 +41,18 @@
 
 <span class="tag">Hypothetical deployment · public filings only</span>
 <h1>Week 1 at Blue Owl Capital Corp:<br>a covenant tracker with every number cited</h1>
-<p class="lede">I picked a real public BDC and asked what an AI Strategist would do in the first week if Blue Owl had just signed with Hebbia. I'd start with one high-value workflow, prove the answers are right, then lay out where to expand. Blue Owl isn't a named Hebbia customer as far as I know. Everything here comes from its SEC filings.</p>
+<p class="lede">I picked a real public BDC and asked what an AI Strategist would do in the first week if Blue Owl had just signed with Hebbia. I'd start with one high-value workflow, prove the answers are right, then lay out where to expand. This is an independent case study built from public filings only.</p>
 
 <div class="callout">
   <h3>The finding</h3>
-  <p style="margin:0">Blue Owl's tightest covenant on its $4B Truist revolver is the <b>minimum equity floor</b>, not the 150% asset coverage test BDCs are best known for. Net assets could fall about <b>29%</b> before the equity test breaks, versus about <b>41%</b> for asset coverage. The lenders also <b>lowered that floor from $5.10B to $4.98B</b> in the June 2026 amendment, the same year net assets fell from $7.40B to $7.01B.</p>
+  <p style="margin:0">Blue Owl's tightest covenant on its $4B Truist revolver is the <b>minimum equity floor</b>, not the 150% asset coverage test BDCs are best known for. Net assets could fall about <b>29%</b> before the equity test breaks, versus about <b>41%</b> for asset coverage, if debt stays flat. The June 2026 amendment also <b>lowered that floor from $5.10B to $4.98B</b>. Net assets fell $382M over the first nine months of 2026, but that includes distributions and buybacks, so the filings don't show the floor cut was a response to losses.</p>
+  <p style="margin:12px 0 0"><b>What I'd tell treasury this week:</b> both tests have plenty of room, but at 184% Blue Owl is already in the 175–200% tier of the borrowing-base rules (§5.13), where concentration limits are tighter than above 200%. The next tier is 9 points away at 175%. Check the latest borrowing-base certificate to see whether those limits are actually cutting borrowing capacity. That certificate isn't public, so the filings can't answer it.</p>
 </div>
 
 <div class="grid g3">
   <div class="card kpi"><div class="n">$2.03B</div><div class="l">Equity cushion above the $4.98B floor (Q3 2026)</div></div>
   <div class="card kpi"><div class="n">184% <span class="muted" style="font-size:18px">vs 150%</span></div><div class="l">Asset coverage vs covenant minimum</div></div>
-  <div class="card kpi"><div class="n">16 / 16</div><div class="l">Fields correct, every quote verified word for word in the source</div></div>
+  <div class="card kpi"><div class="n"><!--BADGE-->17 / 17<!--/BADGE--></div><div class="l">Fields matched my hand-checked answer key on this filing pair (fresh session, no access to the key)</div></div>
 </div>
 
 <h2>1. Covenant headroom</h2>
@@ -59,9 +60,22 @@
   <tr><th>Covenant</th><th>Limit</th><th>Q3 2026 actual</th><th>Headroom</th><th>Source</th></tr>
   <tr><td>Minimum shareholders' equity</td><td>$4.98B (+25% of new equity raised, ex-DRIP)</td><td>$7.01B</td><td><b>$2.03B</b>, NAV can fall ~29.0%</td><td>Revolver §6.07(a); 10-Q balance sheet</td></tr>
   <tr><td>Asset coverage ratio</td><td>≥ 1.50 to 1, at any time</td><td>184%</td><td><b>34 pts</b>, NAV can fall ~40.9%*</td><td>Revolver §6.07(b); 10-Q Liquidity</td></tr>
-  <tr><td>Revolver availability</td><td>$4.00B commitment</td><td>$920.5M drawn</td><td><b>$3.04B</b> available (after ~$42M of letters of credit)</td><td>10-Q debt table</td></tr>
+  <tr><td>Revolver availability</td><td>$4.00B commitment</td><td>$920.5M drawn</td><td><b>$3.04B</b> available (after $37.4M of letters of credit)</td><td>10-Q debt table</td></tr>
 </table>
 <p class="small muted" style="margin-top:8px">*Approximation: ACR ≈ (net assets + debt) / debt, with debt held flat at $8.29B principal. The floor-adjustment check passed: the only shares issued in Q3 were through the dividend reinvestment plan (DRIP), which doesn't raise the floor, so it stays at $4.98B.</p>
+
+<h3 style="margin-top:28px">What to watch: borrowing-base tiers (§5.13)</h3>
+<p class="small">The borrowing base tightens in steps as asset coverage falls. Blue Owl reported 184%, which puts it in the middle tier now.</p>
+<table>
+  <tr><th>Rule</th><th>≥ 200%</th><th>175–200% <span style="color:var(--accent)">(now: 184%)</span></th><th>&lt; 175%</th></tr>
+  <tr><td>Single-issuer exposure: advance rate halved above</td><td>6%</td><td><b>5%</b></td><td>4%</td></tr>
+  <tr><td>Single-issuer exposure: no credit above</td><td>12%</td><td><b>10%</b></td><td>8%</td></tr>
+  <tr><td>Single-industry exposure: no credit above</td><td>25% (30% for one designated)</td><td><b>20% (25%)</b></td><td>20%</td></tr>
+  <tr><td>Non-core investments, max share of borrowing base</td><td>20%</td><td><b>10%</b></td><td>5%</td></tr>
+  <tr><td>Junior + non-core, max share</td><td>no limit</td><td><b>30%</b></td><td>20%</td></tr>
+  <tr><td>Senior investments, min share (§5.13(h))</td><td>none</td><td><b>60% if gross borrowing base &lt; 1.5× senior debt</b></td><td>75% if &lt; 1.5×; 25% if ≥ 1.5×</td></tr>
+</table>
+<p class="small muted" style="margin-top:8px">Source: Revolver §5.13(a)–(e), (h). "Relevant Asset Coverage Ratio" is measured as of the most recent quarter end. Whether any of these actually reduces borrowing capacity depends on the collateral mix and on gross borrowing base vs senior debt, both reported on the borrowing-base certificate.</p>
 
 <h2>2. What the June 2026 amendment changed</h2>
 <p>The filing is a redline. Here's what the lenders actually changed:</p>
@@ -84,7 +98,7 @@
   <tr><td>Maturity</td><td>Jun 25, 2031</td><td><span class="q">earliest to occur of (a) ~~November 22, 2029~~June 25, 2031</span></td></tr>
   <tr><td>Admin agent</td><td>Truist Bank</td><td><span class="q">TRUIST BANK, as Administrative Agent</span></td></tr>
   <tr><td>SOFR margin</td><td>1.775%</td><td><span class="q">with respect to any RFR Loan 1.775% per annum</span></td></tr>
-  <tr><td>Margin step-downs</td><td>1.650% at ≥1.60x BB coverage; 1.525% at ≥2.00x</td><td><span class="q">with respect to any RFR Loan, 1.650% per annum and (y) if the Gross Borrowing Base…</span></td></tr>
+  <tr><td>Margin step-downs</td><td>1.650% at ≥1.60x BB coverage; 1.525% at ≥2.00x</td><td><span class="q">with respect to any RFR Loan, 1.650% per annum</span> + <span class="q">with respect to any RFR Loan, 1.525% per annum</span></td></tr>
   <tr><td>Commitment fee</td><td>0.350% on unused</td><td><span class="q">accrue at a rate per annum equal to 0.350% on the daily unused amount</span></td></tr>
   <tr><td>Min equity</td><td>$4.98B + 25% of new equity</td><td><span class="q">$5,100,000,000~~$4,980,000,000, plus (y) 25% of the net cash proceeds…</span></td></tr>
   <tr><td>Min asset coverage</td><td>1.50 to 1</td><td><span class="q">not permit the Asset Coverage Ratio to be less than 1.50 to 1 at any time</span></td></tr>
@@ -92,22 +106,31 @@
   <tr><td>Net assets (9/30/26)</td><td>$7,014.9M</td><td><span class="q">| Total Net Assets | | $ | 7,014,902 |</span> <span class="muted small">(10-Q, $000s)</span></td></tr>
   <tr><td>Asset coverage (9/30/26)</td><td>184%</td><td><span class="q">our asset coverage ratio was 184% and 178%, respectively</span></td></tr>
   <tr><td>Revolver drawn</td><td>$920.5M</td><td><span class="q">| Revolving Credit Facility(1)(4) | June 25, 2031 | … | 920,500 |</span></td></tr>
+  <tr><td>Letters of credit (9/30/26)</td><td>$37.4M</td><td><span class="q">reduced by $37.4 million of outstanding letters of credit</span> <span class="muted small">(Sep 30 table footnote)</span></td></tr>
   <tr><td>Total debt principal</td><td>$8,291.2M</td><td><span class="q">| Total Debt | | | $ | 11,525,173 | … | 8,291,173 |</span></td></tr>
 </table>
 
-<h2>4. How I know it's right</h2>
+<h2>4. How I know it's right (and what that doesn't prove)</h2>
 <div class="grid g2">
   <div class="card">
-    <h3>Two checks, no AI in the grader</h3>
-    <p class="small">A plain Python script compares each value to an answer key I built by hand from the filings. It also confirms that every quote appears word for word in the source document.</p>
-    <div class="small"><span class="pass">16/16</span> values correct<div class="bar"><span style="width:100%"></span></div></div>
-    <div class="small" style="margin-top:10px"><span class="pass">16/16</span> quotes found in source<div class="bar"><span style="width:100%"></span></div></div>
+    <h3>Five checks per field, no AI in the grader</h3>
+    <ol class="small" style="padding-left:18px;margin:0 0 10px">
+      <li><b>Value</b> matches my hand-checked answer key</li>
+      <li><b>Current, not stale:</b> the current value comes before any deleted or prior-period one</li>
+      <li><b>Quote is real:</b> appears word for word in the filing</li>
+      <li><b>Quote supports the value:</b> the cited words contain the number being reported</li>
+      <li><b>Period:</b> quarter-end figures state the Sep 30, 2026 date</li>
+    </ol>
+    <p class="small">Then it recomputes all five headroom numbers. Result for the fresh run: <b><!--BADGE2-->17/17 fields fully correct, 5/5 headroom numbers<!--/BADGE2--></b>.</p>
   </div>
   <div class="card">
-    <h3>Does the grader actually catch mistakes?</h3>
-    <p class="small">I fed it five realistic errors: the old maturity date, the old equity floor, the Dec 2025 balance-sheet column, the stale facility size on the cover page, and a made-up quote. <span class="pass">It caught all five.</span></p>
-    <p class="small muted">Fresh-session check: a new Claude Code session that only saw the skill file and the two filings scored 16/16 on its first pass without opening the answer key. Caveat: I wrote the skill's Traps section after studying this agreement, and one example in it gives away the equity-floor answer, so the real test is a document the skill hasn't seen. That's next.</p>
+    <h3>Does the grader catch mistakes? 9 for 9</h3>
+    <p class="small">Planted errors it fails: old maturity, old equity floor, Dec 2025 column, stale cover-page size, invented quote, old and new terms swapped, a real quote that doesn't support the value, deleted headroom math, and the $42.2M letters-of-credit figure from the wrong footnote. <b>That last one is a mistake I made on the first version of this page.</b> A reviewer caught it. Now there's a test for it, plus a check that the page itself shows the graded numbers.</p>
   </div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3>What this proves, and what it doesn't</h3>
+  <p class="small" style="margin:0">It proves a fresh session, using only the skill and the two filings, matched my answer key on <i>this</i> filing pair. It doesn't prove the skill works on a new agreement. I wrote its trap list after studying this one, and in a real deployment nobody has tomorrow's answer key. On a new filing, only checks 3–5 and the math recompute can run, and a person still reviews anything that drives a decision.</p>
 </div>
 
 <h3 style="margin-top:24px">What makes these documents hard</h3>
@@ -115,6 +138,7 @@
   <li><b>Redlines.</b> Deleted text sits right next to the new text (<span class="q">~~$5.1B~~$4.98B</span>). A careless read picks up the old number.</li>
   <li><b>Two lender classes.</b> Maturity and pricing are defined separately for extending and non-extending lenders.</li>
   <li><b>Two columns.</b> The 10-Q puts Sep 2026 next to Dec 2025, and grabbing the wrong one changes net assets by $382M ($7.40B vs $7.01B).</li>
+  <li><b>Footnotes follow their table's date.</b> The Sep 2026 debt table says $37.4M of letters of credit. The Dec 2025 table right below says $42.2M. I grabbed the wrong one on the first version of this page.</li>
   <li><b>Moving floors.</b> The equity floor rises with new stock sales, so you have to check share issuance before you trust $4.98B.</li>
 </ol>
 
@@ -123,20 +147,20 @@
 <table>
   <tr><th>Phase</th><th>Team</th><th>Use case</th><th>Why this order</th></tr>
   <tr><td><b>Days 1–30</b><br>Land</td><td>CFO / Treasury</td><td>Covenant and facility tracker across all 19 debt instruments (revolver, 3 SPV facilities, 6 CLOs, 9 note series)</td><td>Small team, public documents, answers you can check. It builds trust on the hardest document type.</td></tr>
-  <tr><td><b>Days 31–60</b><br>Expand</td><td>Portfolio management</td><td>Same skill pointed at the borrowers: covenant headroom across 233 portfolio companies from their compliance packages</td><td>The biggest prize. Same workflow at roughly 12x the document volume.</td></tr>
+  <tr><td><b>Days 31–60</b><br>Expand</td><td>Portfolio management</td><td>A <i>different</i> workflow: Blue Owl as lender, checking 233 borrowers' covenants from their credit agreements and compliance certificates. Pilot on one borrower first.</td><td>The biggest prize, but a new buyer, new documents and a new decision. Prove it on one name before scaling.</td></tr>
   <tr><td><b>Days 61–90</b><br>Expand</td><td>Underwriting</td><td>Searchable IC memo and precedent-terms library ("pricing on past deals over $50M EBITDA with leverage above 6x")</td><td>Reuses the extraction work. Helps new analysts get up to speed.</td></tr>
   <tr><td><b>Next</b></td><td>Origination</td><td>Refinancing-signal watch on public borrowers and sponsors</td><td>Moves from saving time to finding revenue.</td></tr>
 </table>
 
-<h3 style="margin-top:24px">ROI math (assumptions labeled, so change them)</h3>
+<h3 style="margin-top:24px">Potential capacity at full adoption (not measured ROI)</h3>
 <table>
   <tr><th>Use case</th><th>Formula</th><th>Hours saved / yr</th></tr>
   <tr><td>Treasury covenant tracking</td><td>19 instruments × 4 hrs × 4 quarters × 50% saved</td><td>152</td></tr>
   <tr><td>Portfolio covenant monitoring</td><td>233 companies × 3 hrs × 4 quarters × 50% saved</td><td>1,398</td></tr>
   <tr><td>Underwriting first pass</td><td>150 deals screened × 8 hrs × 50% saved</td><td>600</td></tr>
-  <tr><td><b>Total</b></td><td>× $150/hr fully loaded analyst cost</td><td><b>2,150 hrs ≈ $323K/yr</b></td></tr>
+  <tr><td><b>Total</b></td><td>× $150/hr fully loaded analyst cost</td><td><b>2,150 hrs ≈ $323K/yr of analyst time</b></td></tr>
 </table>
-<p class="small muted" style="margin-top:8px">Assumptions: hours per review, % saved and $150/hr are my estimates, not Blue Owl data. Instrument and company counts come from the Q3 2026 10-Q. Note the land phase alone is small (about 152 hrs). The ROI comes from expansion, which is why the plan is sequenced this way. It also leaves out the value of catching a covenant problem a quarter early.</p>
+<p class="small muted" style="margin-top:8px">Assumptions: hours per review, % saved and $150/hr are my estimates, not Blue Owl data. Instrument and company counts come from the Q3 2026 10-Q. The treasury pilot is only about $23K of this. 93% depends on workflows I haven't tested. Real ROI would need measured time saved <i>including</i> human review, actual usage, and license and deployment cost. That's what OHA did when it tied licenses to observed usage.</p>
 
 <h3 style="margin-top:24px">How I'd measure adoption</h3>
 <ul class="small">
@@ -150,7 +174,8 @@
   <li>Pulled Blue Owl's June 2026 credit agreement amendment and Q3 2026 10-Q from SEC EDGAR (free).</li>
   <li>Wrote the workflow as a Claude Code skill with step-by-step checkpoints: extract, verify the quote, take the current value not the struck one, use the right column, compute headroom.</li>
   <li>Built an answer key by hand and a Python grader that checks values and quotes with no AI involved.</li>
-  <li>Tested the grader with five planted mistakes, and fixed a bug where it marked correct dates wrong.</li>
+  <li>Tested the grader with planted mistakes, and fixed a bug where it marked correct dates wrong.</li>
+  <li>Asked another AI to tear it apart. It found a wrong-period number on the page and three ways to fool the grader. I fixed the number, added "quote supports value", period and math checks, and turned each hole into a test.</li>
   <li>Total cost: $0 (Claude Code on a Pro plan, GitHub, Vercel free tier).</li>
 </ol>
 <p class="small">Code, skill file, answer key and grader: <a href="https://github.com/akshaym-png/blue-owl-covenant-tracker">github.com/akshaym-png/blue-owl-covenant-tracker</a></p>

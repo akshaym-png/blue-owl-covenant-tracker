@@ -1,13 +1,20 @@
 """Grade output/terms.json against the hand-checked answer key.
 
-Two checks per field, both deterministic (no AI involved, costs nothing):
-  1. Value  - does the extracted value match the answer key?
-  2. Quote  - does the cited quote appear word for word in the source document?
+Every check is deterministic Python (no AI, costs nothing). For each field:
+  1. value   - the extracted value matches the key, and the current value comes
+               before any stale one (old terms, wrong period)
+  2. quote   - every cited quote appears word for word in the source document
+  3. support - the quote(s) actually contain the number or name being reported
+  4. period  - actual figures state the Sep 30, 2026 as-of date
+Then the headroom math is recomputed and compared.
 
-Run from the repo root:  python eval/score.py
-Agent loop mode:         python eval/score.py --blind
-  (prints only pass/fail per field, never the expected answer, so the agent
-   has to go back to the document instead of copying the key)
+What this proves: the agent matched my answer key on this filing pair.
+What it can't prove: accuracy on a new filing, where nobody has an answer key yet.
+On a new filing only checks 2-4 and the math can run, plus human review.
+
+Run from the repo root:  python3 eval/score.py
+Agent loop mode:         python3 eval/score.py --blind
+  (pass/fail and which check failed, never the expected answer)
 """
 import json
 import re
@@ -19,55 +26,117 @@ SOURCES = {
     "revolver": ROOT / "data" / "revolver_third_amendment.md",
     "10q": ROOT / "data" / "10q_2026q3.md",
 }
+PERIOD_MARKERS = ["september302026", "sep302026", "sept302026", "2026-09-30", "9/30/2026", "9/30/26"]
 
 
 def norm(text: str) -> str:
     """Lowercase and strip spaces, $, commas, % and markdown so formats compare fairly."""
-    text = text.lower().replace("’", "'")
+    text = str(text).lower().replace("’", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"[\s$,%*|_]", "", text)
 
 
-def value_ok(value: str, key: dict) -> bool:
+def first_pos(text: str, options) -> int:
+    hits = [text.find(o) for o in options if o in text]
+    return min(hits) if hits else -1
+
+
+def check_value(value: str, key: dict) -> bool:
     v = norm(value)
     if "accept" in key:
-        return any(a in v for a in key["accept"])
-    # accept_all_of: every item must appear; "a|b" means either a or b
-    return all(any(opt in v for opt in item.split("|")) for item in key["accept_all_of"])
+        pos = first_pos(v, key["accept"])
+    else:
+        groups = [g.split("|") for g in key["accept_all"]]
+        if not all(first_pos(v, g) >= 0 for g in groups):
+            return False
+        pos = first_pos(v, groups[0])
+    if pos < 0:
+        return False
+    stale = first_pos(v, key.get("reject", []))
+    return stale < 0 or pos < stale  # the current value must lead
 
 
-def quote_ok(quote: str, source_text: str) -> bool:
-    return bool(quote) and norm(quote) in source_text
+def quotes_of(field: dict):
+    q = field.get("quote", "")
+    return [q] if isinstance(q, str) else list(q)
+
+
+def check_quote_found(field: dict, texts: dict) -> bool:
+    src = texts.get(field.get("source", ""), "")
+    qs = [q for q in quotes_of(field) if q]
+    return bool(qs) and all(norm(q) in src for q in qs)
+
+
+def check_support(field: dict, key: dict) -> bool:
+    joined = norm(" ".join(quotes_of(field)))
+    return all(first_pos(joined, g.split("|")) >= 0 for g in key.get("quote_must", []))
+
+
+def check_period(field: dict, key: dict) -> bool:
+    return not key.get("period") or first_pos(norm(field.get("value", "")), PERIOD_MARKERS) >= 0
+
+
+def check_headroom(reported: dict, name: str, spec: dict) -> bool:
+    try:
+        got = float(reported[name])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if name.endswith("_pct") and got < 1:  # accept 0.29 as 29%
+        got *= 100
+    return abs(got - spec["answer"]) <= spec["tolerance"]
+
+
+def grade(out: dict, key: dict, texts: dict) -> dict:
+    rows = []
+    for name, k in key["fields"].items():
+        f = out.get("fields", {}).get(name, {})
+        r = {"field": name,
+             "value": check_value(f.get("value", ""), k),
+             "quote": check_quote_found(f, texts),
+             "support": check_support(f, k),
+             "period": check_period(f, k)}
+        r["pass"] = all([r["value"], r["quote"], r["support"], r["period"]])
+        r["extracted"], r["expected"] = f.get("value", "MISSING"), k["answer"]
+        rows.append(r)
+    math = [{"field": f"headroom.{n}", "pass": check_headroom(out.get("headroom", {}), n, s)}
+            for n, s in key["headroom"].items()]
+    return {"fields": rows, "math": math}
+
+
+def load_texts() -> dict:
+    return {name: norm(path.read_text()) for name, path in SOURCES.items()}
 
 
 def main() -> int:
     key = json.loads((ROOT / "eval" / "answer_key.json").read_text())
-    key.pop("_note", None)
-    out = json.loads((ROOT / "output" / "terms.json").read_text())["fields"]
-    texts = {name: norm(path.read_text()) for name, path in SOURCES.items()}
-
-    rows, v_pass, q_pass = [], 0, 0
-    for field, k in key.items():
-        got = out.get(field, {})
-        v = value_ok(str(got.get("value", "")), k)
-        q = quote_ok(got.get("quote", ""), texts.get(got.get("source", ""), ""))
-        v_pass += v
-        q_pass += q
-        rows.append({"field": field, "value_correct": v, "quote_verified": q,
-                     "extracted": got.get("value", "MISSING"), "expected": k["answer"]})
-
-    total = len(key)
+    out = json.loads((ROOT / "output" / "terms.json").read_text())
+    result = grade(out, key, load_texts())
     blind = "--blind" in sys.argv
-    for r in rows:
-        mark = "PASS" if r["value_correct"] and r["quote_verified"] else "FAIL"
-        print(f"{mark}  {r['field']:<22} value={'ok' if r['value_correct'] else 'WRONG':<5} "
-              f"quote={'found' if r['quote_verified'] else 'NOT FOUND'}")
-    print(f"\nValues correct: {v_pass}/{total}   Quotes verified in source: {q_pass}/{total}")
 
-    if blind:
-        return 0 if v_pass == total and q_pass == total else 1
-    (ROOT / "eval" / "results.json").write_text(json.dumps(
-        {"values_correct": v_pass, "quotes_verified": q_pass, "total": total, "rows": rows}, indent=2))
-    return 0 if v_pass == total and q_pass == total else 1
+    for r in result["fields"]:
+        failed = [c for c in ("value", "quote", "support", "period") if not r[c]]
+        line = f"{'PASS' if r['pass'] else 'FAIL'}  {r['field']:<22}"
+        if failed:
+            line += "  failed: " + ", ".join(failed)
+            if not blind:
+                line += f"  (got: {r['extracted']} | expected: {r['expected']})"
+        print(line)
+    for m in result["math"]:
+        print(f"{'PASS' if m['pass'] else 'FAIL'}  {m['field']}")
+
+    nf = sum(r["pass"] for r in result["fields"])
+    nm = sum(m["pass"] for m in result["math"])
+    print(f"\nFields fully correct: {nf}/{len(result['fields'])}   Headroom math: {nm}/{len(result['math'])}")
+
+    if "--write-badge" in sys.argv:  # the page badge comes from this run, never typed by hand
+        badges = {"BADGE": f"{nf} / {len(result['fields'])}",
+                  "BADGE2": f"{nf}/{len(result['fields'])} fields fully correct, {nm}/{len(result['math'])} headroom numbers"}
+        for path in (ROOT / "public" / "index.html", ROOT / "README.md"):
+            text = path.read_text()
+            for tag, val in badges.items():
+                text = re.sub(rf"<!--{tag}-->.*?<!--/{tag}-->", f"<!--{tag}-->{val}<!--/{tag}-->", text)
+            path.write_text(text)
+        print("Badge written to public/index.html and README.md")
+    return 0 if nf == len(result["fields"]) and nm == len(result["math"]) else 1
 
 
 if __name__ == "__main__":

@@ -1,28 +1,35 @@
 {
   "fields": {
     "facility_size": {
-      "value": "$4,000,000,000 (revolving $3,925,000,000 = Dollar $150,000,000 + Multicurrency $3,775,000,000; plus $75,000,000 term loan)",
+      "value": "$4.00 billion total commitments (term loan of $75.0 million plus revolving commitments of up to $3.93 billion, reduced from $3.95 billion at the Third Amendment)",
       "source": "10q",
-      "section": "Note 5 - Debt, Revolving Credit Facility",
-      "quote": "a total of outstanding term loans and revolving credit facility commitments in the principal amount of $4.00 billion"
+      "section": "Note 5. Debt - Revolving Credit Facility",
+      "quote": [
+        "a total of outstanding term loans and revolving credit facility commitments in the principal amount of $4.00 billion",
+        "a term loan in a principal amount of $75.0 million",
+        "a revolving credit facility in a principal amount of up to $3.93 billion (reduced from $3.95 billion on the Revolving Credit Facility Third Amendment Date)"
+      ]
     },
     "accordion_max": {
-      "value": "$6,000,000,000 (prior: $5,500,000,000)",
+      "value": "$6,000,000,000 (prior: $5,500,000,000 on or after the OBDE Merger Date)",
       "source": "revolver",
-      "section": "Section 2.08(e)(i)(B)",
-      "quote": "$5,500,000,000~~$6,000,000,000;"
+      "section": "Section 2.08(e) Commitment Increase",
+      "quote": [
+        "the aggregate amount of all Revolving Commitments and outstanding Term Loans shall not exceed",
+        "$5,500,000,000~~$6,000,000,000;"
+      ]
     },
     "availability_end": {
-      "value": "June 25, 2030 (Extending Lenders; prior November 22, 2028)",
+      "value": "June 25, 2030 (Extended Commitment Termination Date for Extending Lenders; prior: November 22, 2028)",
       "source": "revolver",
-      "section": "Section 1.01 \"Extended Commitment Termination Date\"",
+      "section": "Section 1.01 - \"Extended Commitment Termination Date\"",
       "quote": "“Extended Commitment Termination Date” means, with respect to each Extending Lender, ~~November 22~~June 25, ~~2028~~2030."
     },
     "maturity_date": {
-      "value": "June 25, 2031 (Extending Lenders; prior November 22, 2029)",
+      "value": "June 25, 2031 (Extended Maturity Date for Extending Lenders; prior: November 22, 2029)",
       "source": "revolver",
-      "section": "Section 1.01 \"Extended Maturity Date\"",
-      "quote": "earliest to occur of (a) ~~November 22, 2029~~June 25, 2031"
+      "section": "Section 1.01 - \"Extended Maturity Date\"",
+      "quote": "June 25, 2031 and (b) the date on which all Commitments have been terminated"
     },
     "admin_agent": {
       "value": "Truist Bank",
@@ -31,85 +38,93 @@
       "quote": "TRUIST BANK, as Administrative Agent"
     },
     "margin_sofr_base": {
-      "value": "1.775% per annum (Term Benchmark / SOFR loans, Extending Lenders)",
+      "value": "1.775% per annum for Term Benchmark (Term SOFR) and RFR Loans; 0.775% for ABR Loans (Extending Lenders)",
       "source": "revolver",
-      "section": "Section 1.01 \"Extending Lender Applicable Margin\"",
-      "quote": "(c) with respect to any Term Benchmark Loan, 1.775% per annum"
+      "section": "Section 1.01 - \"Extending Lender Applicable Margin\"",
+      "quote": [
+        "respect to any Term Benchmark Loan, 1.775% per annum",
+        "with respect to any ABR Loan, 0.775% per annum"
+      ]
     },
     "margin_sofr_stepdowns": {
-      "value": "1.650% if Gross Borrowing Base >= 1.60x but < 2.00x Combined Debt Amount; 1.525% if >= 2.00x",
+      "value": "1.650% if Gross Borrowing Base >= 1.60x but < 2.00x Combined Debt Amount; 1.525% if Gross Borrowing Base >= 2.00x Combined Debt Amount",
       "source": "revolver",
-      "section": "Section 1.01 \"Extending Lender Applicable Margin\"",
-      "quote": "(iii) with respect to any Term Benchmark Loan, 1.650% per annum"
+      "section": "Section 1.01 - \"Extending Lender Applicable Margin\"",
+      "quote": [
+        "greater than or equal to the product of 1.60 and the Combined Debt Amount but less than the product of 2.00 and the Combined Debt Amount",
+        "(iii) with respect to any Term Benchmark Loan, 1.650% per annum",
+        "(iii) with respect to any Term Benchmark Loan, 1.525% per annum"
+      ]
     },
     "commitment_fee": {
-      "value": "0.350% per annum on daily unused amount",
+      "value": "0.350% per annum on the daily unused amount of commitments",
       "source": "revolver",
-      "section": "Section 2.11(a)",
-      "quote": "a rate per annum equal to 0.350% on the daily unused amount of the Dollar Commitment and Multicurrency Commitment"
+      "section": "Section 2.11(a) Commitment Fee",
+      "quote": "which shall accrue at a rate per annum equal to 0.350% on the daily unused amount"
     },
     "min_equity": {
-      "value": "$4,980,000,000 plus 25% of net cash proceeds of Equity Interest sales after the Third Amendment Effective Date (excl. DRIP); no such sales in 2026 per 10-Q, so floor = $4,980,000,000",
+      "value": "$4,980,000,000 plus 25% of net cash proceeds of equity sold after the Third Amendment Effective Date (June 25, 2026), excluding DRIP; no common stock was sold in the period ended September 30, 2026, so the floor is $4,980,000,000 as of September 30, 2026 (prior: $5,100,000,000)",
       "source": "revolver",
-      "section": "Section 6.07(a)",
-      "quote": "$5,100,000,000~~$4,980,000,000, plus (y) 25% of the net cash proceeds of the sale of Equity Interests of the Borrower after the ~~Second~~Third Amendment Effective Date"
+      "section": "Section 6.07(a) Minimum Shareholders' Equity",
+      "quote": [
+        "$4,980,000,000, plus (y) 25% of the net cash proceeds of the sale of Equity Interests of the Borrower after the ~~Second~~Third Amendment Effective Date"
+      ]
     },
     "min_equity_prior": {
-      "value": "$5,100,000,000 (on or after OBDE Merger Date, pre-Third Amendment; struck)",
+      "value": "$5,100,000,000 (on or after the OBDE Merger Date, before the Third Amendment)",
       "source": "revolver",
-      "section": "Section 6.07(a)",
-      "quote": "on or after the OBDE Merger Date, $5,100,000,000~~$4,980,000,000"
+      "section": "Section 6.07(a) Minimum Shareholders' Equity",
+      "quote": "or after the OBDE Merger Date, $5,100,000,000"
     },
     "min_asset_coverage": {
       "value": "1.50 to 1 (150%) at any time",
       "source": "revolver",
-      "section": "Section 6.07(b)",
+      "section": "Section 6.07(b) Asset Coverage Ratio",
       "quote": "The Borrower will not permit the Asset Coverage Ratio to be less than 1.50 to 1 at any time."
     },
     "change_in_control": {
-      "value": "The Advisor ceases to be the investment advisor for the Borrower (Event of Default under Article VII(n))",
+      "value": "Change in Control occurs if the Advisor ceases to be the investment advisor for the Borrower",
       "source": "revolver",
-      "section": "Section 1.01 \"Change in Control\"",
+      "section": "Section 1.01 - \"Change in Control\"",
       "quote": "“Change in Control” means the Advisor ceases to be the investment advisor for the Borrower."
     },
     "net_assets_q3": {
-      "value": "$7,014,902 thousand ($7.015B) as of September 30, 2026",
+      "value": "$7,014,902 thousand as of September 30, 2026",
       "source": "10q",
-      "section": "Consolidated Statements of Assets and Liabilities (Sep 30, 2026 column)",
-      "quote": "| Total Net Assets |  | $ | 7,014,902 |"
+      "section": "Consolidated Statements of Assets and Liabilities",
+      "quote": "| Total Net Assets | | $ | 7,014,902 |"
     },
     "asset_coverage_q3": {
       "value": "184% as of September 30, 2026",
       "source": "10q",
-      "section": "MD&A - Liquidity and Capital Resources",
-      "quote": "As of September 30, 2026 and December 31, 2025, our asset coverage ratio was 184% and 178%, respectively."
+      "section": "Note 5. Debt",
+      "quote": "As of September 30, 2026 and December 31, 2025, the Company’s asset coverage was 184% and 178%, respectively."
     },
     "revolver_drawn_q3": {
-      "value": "$920,500 thousand ($920.5M) outstanding principal as of September 30, 2026",
+      "value": "$920,500 thousand outstanding principal as of September 30, 2026 (of $4,000,000 thousand committed)",
       "source": "10q",
-      "section": "Note 5 - Debt (As of September 30, 2026)",
-      "quote": "| Revolving Credit Facility(1)(4) |  | $ | 4,000,000 |  |  | $ | 920,500 |"
+      "section": "Note 5. Debt - debt obligations table (As of September 30, 2026)",
+      "quote": "| Revolving Credit Facility(1)(4) | | $ | 4,000,000 | | | $ | 920,500 |"
+    },
+    "letters_of_credit_q3": {
+      "value": "$37.4 million outstanding letters of credit as of September 30, 2026",
+      "source": "10q",
+      "section": "Note 5. Debt - footnote (1) to the September 30, 2026 debt table",
+      "quote": "(1)The amount available and unused portion are reduced by $37.4 million of outstanding letters of credit."
     },
     "debt_principal_q3": {
-      "value": "$8,291,173 thousand ($8.291B) total outstanding principal as of September 30, 2026",
+      "value": "$8,291,173 thousand total outstanding principal as of September 30, 2026",
       "source": "10q",
-      "section": "Note 5 - Debt (As of September 30, 2026), Total Debt",
-      "quote": "| Total Debt |  | $ | 11,525,173 |  |  | $ | 8,291,173 |"
+      "section": "Note 5. Debt - debt obligations table (As of September 30, 2026)",
+      "quote": "| Total Debt | | $ | 11,525,173 | | | $ | 8,291,173 |"
     }
   },
   "headroom": {
-    "units": "USD thousands",
-    "as_of": "2026-09-30",
-    "equity_cushion_usd": 2034902,
-    "equity_cushion_math": "7,014,902 - 4,980,000 = 2,034,902",
-    "equity_cushion_pct": 29.01,
-    "equity_cushion_pct_math": "2,034,902 / 7,014,902 = 0.2901",
-    "asset_coverage_cushion_pts": 34,
-    "asset_coverage_cushion_math": "184% - 150% = 34 pts",
-    "nav_decline_to_breach_acr_usd": 2869315.5,
-    "nav_decline_to_breach_acr_math": "7,014,902 - 0.5 x 8,291,173 = 2,869,315.5",
-    "nav_decline_to_breach_acr_pct": 40.9,
-    "binding_covenant": "Minimum Shareholders' Equity (smaller cushion: ~$2.03B vs ~$2.87B)",
-    "min_equity_adjustment_note": "No equity issuance after Third Amendment Effective Date (June 25, 2026); 2026 capital share transactions were repurchases only, so the 25% step-up adds $0."
+    "equity_cushion_usd_thousands": 2034902,
+    "equity_cushion_pct": 0.2901,
+    "acr_cushion_pts": 34,
+    "acr_nav_decline_pct": 0.409,
+    "acr_points_to_next_bb_trigger": 9,
+    "notes": "All figures as of September 30, 2026, $ thousands. Equity cushion = 7,014,902 - 4,980,000 = 2,034,902; / 7,014,902 = 29.0%. Min equity has no step-up: the 10-Q reports no common stock sales in the period ended September 30, 2026 (DRIP excluded by the covenant). ACR cushion = 184% - 150% = 34 pts. NAV decline to breach ~= (7,014,902 - 0.5 x 8,291,173) / 7,014,902 = 2,869,315.5 / 7,014,902 = 40.9%, holding debt flat. Borrowing-base triggers (Section 5.13(a)-(e),(h)) step at Relevant ACR 2.00:1.00 and 1.75:1.00; at 1.84 the company is already in the 1.75-2.00 tier, so the next lower threshold is 1.75 = 9 pts away. Below 1.75 concentration limits tighten (e.g. single-issuer 0% advance above 8% vs 10%, industry and non-core/junior caps shrink, senior-investment minimum rises to 75% if Gross Borrowing Base < 1.5x Senior Debt Amount). Whether this bites requires the Borrowing Base Certificate: portfolio composition by issuer/industry/seniority, Gross Borrowing Base vs Senior Debt Amount, and Covered Debt Amount vs the reduced Borrowing Base (10-Q reports borrowing base value of $5.34 billion as of September 30, 2026). Note margin step-downs key off Gross Borrowing Base / Combined Debt Amount, also from the certificate."
   }
 }
