@@ -56,7 +56,7 @@ The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, w
 2. **Two lender classes.** Maturity and pricing are defined separately for extending and non-extending lenders.
 3. **Two columns.** The 10-Q shows Sep 2026 beside Dec 2025, and grabbing the wrong one misstates net assets by $382M.
 4. **Footnotes follow their table's date.** The Sep 2026 debt table says $37.4M of letters of credit. The Dec 2025 table right below it says $42.2M. I grabbed the wrong one the first time.
-5. **Moving floors.** The equity floor rises by 25% of new stock sales, so you have to check issuance first. (Q3 only had DRIP shares, which don't count, so it stays at $4.98B.)
+5. **Moving floors.** The equity floor rises by 25% of new stock sales, so you have to check issuance first. (Blue Owl sold no new shares in Q3, since DRIP shares were bought in the open market, so it stays at $4.98B.)
 
 ## The 90-day plan
 
