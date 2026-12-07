@@ -1,0 +1,96 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.337
+           Opus 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/cleanroom-20261207/blueowl
+
+
+❯ Run the covenant-tracker skill in skill/SKILL.md on the files in data/. There 
+  is no grader in this folder, so skip step 6 (the self-check loop). Write      
+  output/terms.json and stop. Only read files inside this folder.               
+
+  Searched for 1 pattern, read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Still extracting the credit agreement terms. Next: facility size, accordion,
+  commitment fee, covenants and change in control.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Facility size isn't stated in the agreement body (Schedule I wasn't attached).
+  Checking the 10-Q for it and for the actuals.
+
+  Ran 6 shell commands (ctrl+o to expand)
+
+⏺ I've written output/terms.json with all 17 fields and the headroom block. I
+  checked that every quote appears word for word in the source document
+  (allowing for line breaks) and is under 40 words. As you asked, I skipped step
+  6, so nothing was checked against a grader.
+
+  Facility terms (credit agreement, after the third amendment):
+
+  ┌───────────────────┬─────────────────────────────────────────────────────┐
+  │       Term        │                    Current value                    │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Accordion cap     │ $6.0B (prior $5.5B)                                 │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Availability ends │ June 25, 2030 (prior November 22, 2028)             │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Maturity          │ June 25, 2031 (prior November 22, 2029)             │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Administrative    │ Truist Bank                                         │
+  │ agent             │                                                     │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Margin over Term  │ 1.775%, stepping down to 1.650% or 1.525% as the    │
+  │ SOFR              │ borrowing base grows relative to debt               │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Commitment fee    │ 0.350% on unused amounts                            │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Change in control │ the Advisor stops being the investment advisor      │
+  └───────────────────┴─────────────────────────────────────────────────────┘
+
+  These are the terms for the lenders who extended. Lenders who didn't extend
+  have their own dates and a 2.000% margin.
+
+  Covenants:
+  - Minimum shareholders' equity: $4.98B (prior $5.1B), plus 25% of the net
+    proceeds of any shares sold after June 25, 2026. The 10-Q reports no share
+    sales this period (only buybacks), so the floor hasn't moved.
+  - Minimum asset coverage: 1.50 to 1 at all times.
+
+  Actuals as of September 30, 2026 ($ thousands):
+  - Net assets: $7,014,902
+  - Asset coverage: 184%
+  - Revolver drawn: $920,500 of $4,000,000 committed
+  - Letters of credit: $37.4 million
+  - Total debt principal: $8,291,173
+
+  Headroom:
+  - Equity cushion: $2,034,902K, or 29.01% of net assets.
+  - Asset coverage cushion: 34 points (184% against the 150% minimum).
+  - NAV fall before an asset coverage breach: about 40.90%, holding debt flat.
+  - Next borrowing-base trigger: 9 points away, at 1.75x. The company is already
+    below the 2.00x level. At 1.75x the concentration limits tighten: the share
+    of the borrowing base one issuer group can be before its advance rate is
+    cut drops from 5% to 4% (50% cut) and from 10% to 8% (cut to zero). Whether
+    that would actually reduce availability depends on the borrowing base
+    certificate, which isn't in these files.
+
+  Gaps:
+  - Facility size: the $4.00B total comes from the 10-Q, not the agreement. The
+    agreement refers to a lender schedule for commitment amounts, but that
+    schedule isn't attached.
+  - Current pricing tier: I can't confirm which margin step applies. It depends
+    on the borrowing base relative to total debt, and the 10-Q doesn't report
+    that ratio.
+  - Two asset coverage measures: the agreement defines asset coverage slightly
+    differently from the 1940 Act figure the 10-Q reports (184%), so the two
+    could differ.
+
+  Percentages are in percent units (29.01 means 29.01%). The notes in the file
+  spell this out.
+
+✻ Crunched for 1m 42s · done 4:17 PM
+
+❯ /export session_log.txt                                                       
+/exit                                                                           
+  ⎿  Conversation exported to
+     /Users/akshaymehta/cleanroom-20261207/blueowl/session_log.txt
+     /exit.txt

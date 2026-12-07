@@ -1,0 +1,17 @@
+PASS  admin_agent                 
+PASS  term_loan_size              
+PASS  maturity_date               
+PASS  min_covenant_threshold      
+PASS  test_timing                 
+PASS  covenant_measure_definition 
+PASS  reported_compliance_q3      
+PASS  cash_line_q3                
+PASS  st_securities_q3            
+PASS  reporting_requirement       
+PASS  verdict.can_verify_exact_cushion
+PASS  verdict.document_to_request
+PASS  verdict.agreement_section
+PASS  public_proxy.multiple
+PASS  public_proxy.why_it_differs
+
+Fields fully correct: 10/10   Judgment checks: 5/5

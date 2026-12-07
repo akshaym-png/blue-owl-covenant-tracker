@@ -1,0 +1,24 @@
+PASS  facility_size         
+PASS  accordion_max         
+PASS  availability_end      
+PASS  maturity_date         
+PASS  admin_agent           
+PASS  margin_sofr_base      
+PASS  margin_sofr_stepdowns 
+PASS  commitment_fee        
+PASS  min_equity            
+PASS  min_equity_prior      
+PASS  min_asset_coverage    
+PASS  change_in_control     
+PASS  net_assets_q3         
+PASS  asset_coverage_q3     
+PASS  revolver_drawn_q3     
+PASS  letters_of_credit_q3  
+PASS  debt_principal_q3     
+PASS  headroom.equity_cushion_usd_thousands
+PASS  headroom.equity_cushion_pct
+PASS  headroom.acr_cushion_pts
+PASS  headroom.acr_nav_decline_pct
+PASS  headroom.acr_points_to_next_bb_trigger
+
+Fields fully correct: 17/17   Headroom math: 5/5

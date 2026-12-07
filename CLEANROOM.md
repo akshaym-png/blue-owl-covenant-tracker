@@ -1,5 +1,11 @@
 # Clean-room run: proving the agent couldn't see the answer key
 
+## Result (Dec 7, 2026)
+
+- **Blue Owl:** 17/17 fields, 5/5 headroom math ([output/cleanroom/](output/cleanroom/))
+- **Caris:** 10/10 fields, 5/5 judgment checks ([caris/output/cleanroom/](caris/output/cleanroom/))
+- grep for answer key, grader and earlier runs: no hits.
+
 **Why this exists:** the graded runs in `output/` and `caris/output/` came from fresh Claude Code sessions that were *told* not to open `eval/`. The key was still in the same folder, and no session log was saved. So "it didn't peek" rested on the instruction. This run removes the key from the folder entirely, saves the full session log, and grades the result only afterward.
 
 What changes compared with the original runs: the agent gets **no grader at all**, so it also gets no blind self-check loop. That makes it a stricter test, and the result is reported as is, whatever it is.

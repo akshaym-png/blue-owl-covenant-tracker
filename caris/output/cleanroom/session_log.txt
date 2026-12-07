@@ -1,0 +1,72 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.337
+           Opus 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/cleanroom-20261207/caris
+
+
+❯ Run the borrower-covenant-check skill in skill/SKILL.md on the files in       
+  data/. There is no grader in this folder, so skip the self-check in step 6.   
+  Write the output to output/terms.json and stop. Only read files inside this   
+  folder.                                                                       
+
+  Searched for 1 pattern, listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Found the $50M Minimum Qualified Cash covenant (§6.8) and the Compliance
+  Certificate requirement (§5.1(d)); next I'll pull the remaining definitions
+  and the 10-Q figures. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Now the 10-Q.
+
+  Searched for 1 pattern, ran 5 shell commands (ctrl+o to expand)
+
+⏺ Output is written; I'm fixing three quotes that don't match the source exactly
+  because of non-breaking spaces.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I wrote output/terms.json. The answer is no: the exact covenant cushion can't
+  be verified from public filings. As you asked, I skipped the step 6 grader.
+  Instead I checked that every quote in the file appears word for word in the
+  source documents.
+
+  The covenant: Section 6.8 of the agreement requires at least $50,000,000 of 
+  Qualified Cash, tested on the last day of each fiscal quarter. Qualified Cash
+  is narrower than the cash on the balance sheet. It counts only unrestricted
+  cash and cash equivalents that belong to the borrower and its guarantors and
+  sit in accounts under a control agreement.
+
+  Facility basics: Blue Owl Capital Corporation is the administrative agent. The
+  term loan is $400M, funded at closing, plus a $300M delayed-draw commitment
+  for $700M in total. It matures on April 1, 2031.
+
+  What the borrower says: "As of September 30, 2026, the Company was in
+  compliance with all covenants under the 2026 Financing Agreement." That is the
+  borrower's own statement; the 10-Q gives no Qualified Cash figure.
+
+  What the 10-Q shows at September 30, 2026 (in thousands): cash, cash
+  equivalents and restricted cash of $665,321, plus short-term marketable
+  securities of $102,059, is $767,380. That is about 15.3 times the minimum.
+  It's only a rough stand-in for the covenant figure, for these reasons:
+  - Whose cash: the 10-Q covers the whole group. Qualified Cash counts only the
+    borrower and its guarantors. It leaves out subsidiaries outside the loan
+    agreement, such as the not-for-profit Caris Molecular Pathology, and any
+    foreign subsidiaries that aren't guarantors.
+  - Restricted cash: the 10-Q's cash line includes restricted cash and doesn't
+    say how much.
+  - Which accounts: only accounts under a control agreement count, and some
+    accounts (payroll, tax, escrow) are left out. The deadline for putting
+    accounts under control agreements (Section 5.13) is blacked out in the
+    public copy, so I can't tell whether every account was covered by
+    September 30.
+  - What qualifies: the agreement has its own definition of cash equivalents.
+    The 10-Q doesn't show whether every holding meets it.
+
+  What to request: the Q3 2026 Compliance Certificate and the cash-balance
+  report attached to it, which identifies Qualified Cash as of September 30,
+  2026. Section 5.1(d) requires the borrower to deliver both with each set of
+  quarterly financial statements.
+
+  I didn't guess at any of the blacked-out terms.
+
+✻ Cooked for 1m 16s · done 4:19 PM
