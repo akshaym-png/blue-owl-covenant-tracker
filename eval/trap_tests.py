@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score  # noqa: E402
+import render_page  # noqa: E402
 
 ROOT = score.ROOT
 KEY = json.loads((ROOT / "eval" / "answer_key.json").read_text())
@@ -59,6 +60,10 @@ def page_check():
     banned = ["~$42M", "after $42", "$42.2M of letters"]
     missing = [m for m in must if m not in page]
     found = [b for b in banned if b in page]
+    # the quote table must be exactly what render_page.py builds from the graded run
+    run = json.loads((ROOT / "output" / "terms.json").read_text())
+    if render_page.block(page) != render_page.render(run):
+        missing.append("quote table out of date with output/terms.json (run eval/render_page.py)")
     return missing, found
 
 

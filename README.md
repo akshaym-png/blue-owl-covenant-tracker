@@ -22,12 +22,15 @@ Blue Owl's tightest covenant on its $4B Truist revolver is the **minimum equity 
 
 ```
 skill/SKILL.md        the agent: a Claude Code skill with step-by-step checkpoints and a self-check loop
-data/                 the two source filings as text (credit agreement amendment + Q3 2026 10-Q)
+data/                 the source filings as text (credit agreement amendment, Q3 2026 10-Q, and the June 2026 8-K for the old $4,025M facility size)
 output/terms.json     17 extracted fields from a fresh Claude Code run, each with the quote(s) it came from
-output/reference_run.json   the first fresh run (before the grader upgrade)
+output/reference_run.json   my own reference extraction, made in the same session as the answer key (not a fresh run)
+output/run1_fresh_terms.json   the first fresh run (16 fields, graded with the original grader, before the upgrade)
 eval/answer_key.json  answers I checked by hand against the filings
 eval/score.py         grader: value, current-vs-stale, quote exists, quote supports value, period, headroom math
 eval/trap_tests.py    9 planted mistakes the grader must catch, plus a check that the page shows the graded numbers
+eval/render_page.py   writes the page's quote table from output/terms.json, so the page shows exactly what was graded
+CLEANROOM.md          steps for a sealed re-run: a folder with no grader or key, session log exported, graded afterward
 public/index.html     the live page (deployed on Vercel)
 ```
 
@@ -38,6 +41,7 @@ git clone https://github.com/akshaym-png/blue-owl-covenant-tracker
 cd blue-owl-covenant-tracker
 claude          # open Claude Code, then ask: "run the covenant-tracker skill in skill/SKILL.md"
 python3 eval/score.py
+python3 eval/render_page.py   # rebuild the page's quote table from output/terms.json
 python3 eval/trap_tests.py
 ```
 
@@ -45,7 +49,7 @@ The skill has a built-in loop. The agent runs `python3 eval/score.py --blind`, w
 
 ## How I know it's right (and what that doesn't prove)
 
-- **Fresh run: <!--BADGE2-->17/17 fields fully correct, 5/5 headroom numbers<!--/BADGE2-->** against my hand-checked answer key. The session only saw the skill and the two filings.
+- **Fresh run: <!--BADGE2-->17/17 fields fully correct, 5/5 headroom numbers<!--/BADGE2-->** against my hand-checked answer key. The session was told to use only the skill and the two filings and not to open `eval/`, but the key sat in the same folder and no session log was saved, so that part rests on the instruction. [CLEANROOM.md](CLEANROOM.md) is the fix: a re-run in a folder where the key doesn't exist, with the log saved.
 - **Five checks per field, no AI in the grader:** the value matches, the current value comes before any stale one, the quote exists word for word, the quote actually contains the value, and quarter-end figures state their date. Then it recomputes the headroom math.
 - **9 for 9 on planted mistakes:** old maturity, old equity floor, Dec 2025 column, stale cover-page size, invented quote, old and new terms swapped, a real quote that doesn't support the value, deleted headroom math, and the $42.2M letters-of-credit figure from the wrong footnote. That last one is a mistake I made on the first version of the page. A reviewer caught it, and now it's a test, along with a check that the page shows the graded numbers.
 - **What it doesn't prove:** that the skill works on a new agreement. I wrote its trap list after studying this one, and in production nobody has tomorrow's answer key. On a new filing, only the quote, support, period and math checks can run, and a person reviews anything that drives a decision.
@@ -80,11 +84,11 @@ python3 caris/eval/score.py        # grade the run
 python3 caris/eval/trap_tests.py   # 6 planted mistakes, all caught
 ```
 
-**Potential capacity at full adoption (not measured ROI):** about 2,150 analyst hours a year (≈ $323K at $150/hr). Hours per review, % saved and the hourly rate are my estimates, and the counts come from the 10-Q. The treasury pilot is only about $23K of that. Real ROI would need measured time saved including human review, actual usage, and license cost.
+**Potential capacity at full adoption (not measured ROI):** about 2,150 analyst hours a year (≈ $323K at $150/hr). Hours per review, % saved, the hourly rate and the 150 deals screened a year are my estimates. Only the 19 instruments and 233 portfolio companies come from the 10-Q. The treasury pilot is only about $23K of that. Real ROI would need measured time saved including human review, actual usage, and license cost.
 
 ## Sources
 - [Third Amendment to Revolving Credit Agreement, Exhibit 10.1 (June 25, 2026)](https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696dex101.htm)
-- [8-K announcing the amendment (June 30, 2026)](https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696d8k.htm)
+- [8-K announcing the amendment (June 30, 2026)](https://www.sec.gov/Archives/edgar/data/1655888/000119312526290670/d58696d8k.htm) (saved as `data/8k_2026-06-30.md`)
 - [Q3 2026 10-Q (Nov 4, 2026)](https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm)
 
 Built by Akshay Mehta · total cost $0 (Claude Code on a Pro plan, GitHub, Vercel free tier)
